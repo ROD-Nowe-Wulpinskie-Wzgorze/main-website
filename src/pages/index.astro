@@ -1,0 +1,142 @@
+---
+import Base from "../layouts/Base.astro";
+import PostCard from "../components/PostCard.astro";
+import site from "../../content/site.json";
+import { loadPosts } from "../lib/posts";
+
+const posts = (await loadPosts()).slice(0, 3);
+---
+<Base title="Strona główna" description={site.description} active="start" canonicalPath="/">
+  <section class="hero">
+    <div class="hero__text">
+      <img class="hero__badge" src="/brand/svg/rod-nww-odznaka.svg" alt="" width="96" height="96" />
+      <span class="eyebrow">{site.eyebrow}</span>
+      <h1>{site.shortName}</h1>
+      <p class="lead">{site.description}</p>
+      <div class="hero__cta">
+        <a class="btn btn-primary" href="/ogloszenia/">Aktualne ogłoszenia</a>
+        <a class="btn btn-secondary" href="/systemy/">Jak korzystać z panelu ISAD</a>
+      </div>
+    </div>
+    <div class="hero__photo">
+      <div class="photo-slot" aria-label="Zdjęcie ogrodu">Zdjęcie ogrodu</div>
+    </div>
+  </section>
+
+  <section aria-label="Na skróty" class="shortcuts">
+    <a class="sc card card--hover" href="/dokumenty/">
+      <span class="icon-tile icon-tile--navy"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span>
+      <span class="sc__h">Dokumenty</span>
+      <span class="sc__p">Regulamin ogrodu i statut stowarzyszenia do przeczytania i pobrania.</span>
+    </a>
+    <a class="sc card card--hover" href="/systemy/">
+      <span class="icon-tile icon-tile--green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
+      <span class="sc__h">Panel działkowca</span>
+      <span class="sc__p">Konto działkowca w systemie ISAD i instrukcja logowania.</span>
+    </a>
+    <a class="sc card card--hover" href="/kontakt/">
+      <span class="icon-tile icon-tile--clay"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+      <span class="sc__h">Kontakt z zarządem</span>
+      <span class="sc__p">E-mail, dyżury zarządu i dojazd do ogrodu.</span>
+    </a>
+  </section>
+
+  <section class="latest">
+    <div class="latest__main">
+      <div class="latest__head">
+        <h2>Najnowsze ogłoszenia</h2>
+        <a class="latest__all" href="/ogloszenia/">Wszystkie ogłoszenia →</a>
+      </div>
+      {posts.map((p) => (
+        <PostCard date={p.dateLabel} lead={p.lead} body={p.body} permalink={p.permalink} compactExcerpt />
+      ))}
+    </div>
+    <aside class="latest__side">
+      <div class="card tr">
+        <div class="tr__head"><h2>Dane do przelewu</h2></div>
+        <div class="tr__body">
+          <div class="tr__row">
+            <span class="tr__label">Numer konta</span>
+            <span class="tr__value tnum">{site.bankAccount}</span>
+          </div>
+          <div class="tr__row">
+            <span class="tr__label">Tytuł przelewu</span>
+            <span class="tr__text">{site.transferTitle}</span>
+          </div>
+        </div>
+        <div class="tr__foot">Pytania o rozliczenia: {site.email}</div>
+      </div>
+      <div class="card card--pad duty">
+        <h2>Dyżury zarządu</h2>
+        <span>{site.dutyHours}</span>
+        <span>Majdy 225 · {site.email}</span>
+      </div>
+    </aside>
+  </section>
+</Base>
+
+<style>
+  .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 32px 48px; }
+  .hero__text { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+  .hero__text h1 {
+    margin: 0;
+    font-size: clamp(34px, 5vw, 52px);
+    font-weight: 800; line-height: 1.08;
+    letter-spacing: -0.015em; color: var(--navy-900);
+  }
+  .hero__badge { width: 96px; height: 96px; display: block; }
+  .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+  .hero__photo { flex: 1 1 380px; min-width: 0; }
+  .photo-slot {
+    width: 100%; aspect-ratio: 4 / 3;
+    border-radius: var(--radius-card);
+    background: var(--green-100);
+    border: 1px solid var(--green-200);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--green-700); font-weight: 600;
+  }
+
+  .shortcuts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .sc {
+    display: flex; flex-direction: column; gap: 8px;
+    padding: var(--space-5);
+    text-decoration: none; color: inherit;
+  }
+  .sc__h { font-size: var(--size-lg); font-weight: 700; color: var(--navy-900); }
+  .sc__p { font-size: 15px; color: var(--ink-500); }
+
+  .latest { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+  .latest__main { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+  .latest__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .latest__head h2 { margin: 0; font-size: 26px; font-weight: 700; color: var(--navy-900); }
+  .latest__all { font-weight: 600; color: var(--navy-500); }
+  .latest__side { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+
+  .tr { overflow: hidden; }
+  .tr__head { padding: 16px 20px; border-bottom: 1px solid var(--border-subtle); }
+  .tr__head h2 { margin: 0; font-size: var(--size-lg); font-weight: 700; color: var(--navy-900); }
+  .tr__body { padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+  .tr__row { display: flex; flex-direction: column; gap: 4px; }
+  .tr__label {
+    font-size: 12px; font-weight: 700;
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase; color: var(--ink-500);
+  }
+  .tr__value {
+    font-size: var(--size-lg); font-weight: 700;
+    color: var(--navy-900); letter-spacing: 0.01em;
+  }
+  .tr__text { font-size: 15px; color: var(--ink-600); }
+  .tr__foot {
+    padding: 12px 20px; border-top: 1px solid var(--border-subtle);
+    background: var(--ink-100); font-size: var(--size-sm); color: var(--ink-500);
+  }
+
+  .duty { display: flex; flex-direction: column; gap: 10px; }
+  .duty h2 { margin: 0; font-size: var(--size-lg); font-weight: 700; color: var(--navy-900); }
+  .duty span { font-size: 15px; color: var(--ink-600); }
+</style>

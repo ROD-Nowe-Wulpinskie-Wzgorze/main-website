@@ -1,0 +1,65 @@
+---
+import site from "../../content/site.json";
+const year = new Date().getFullYear();
+---
+<footer class="ftr">
+  <div class="ftr__inner">
+    <div class="ftr__grid">
+      <div class="ftr__brand">
+        <img src="/brand/svg/rod-nww-poziome-biale.svg" alt="ROD Nowe Wulpińskie Wzgórze" width="306" height="72" />
+        <span>Majdy 225, Majdy nad Jeziorem Wulpińskim</span>
+      </div>
+      <div class="ftr__col">
+        <span class="ftr__h">Kontakt</span>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href={site.facebook.url}>Profil na Facebooku</a>
+      </div>
+      <div class="ftr__col">
+        <span class="ftr__h">Na skróty</span>
+        <a href="/dokumenty/">Regulamin i statut</a>
+        <a href={site.panel.url}>Panel ISAD</a>
+        <a href={site.archiveUrl}>Archiwum ogłoszeń do 2025 r.</a>
+      </div>
+    </div>
+    <div class="ftr__legal">
+      <span>© {year} Stowarzyszenie ROD „Nowe Wulpińskie Wzgórze”</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ftr {
+    background: var(--surface-shell);
+    color: var(--text-on-dark-muted);
+    font-family: var(--font-core);
+    font-size: 15px;
+    line-height: var(--leading-normal);
+  }
+  .ftr__inner {
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: 40px var(--gutter-page) 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .ftr__grid { display: flex; flex-wrap: wrap; gap: 28px 64px; }
+  .ftr__brand { flex: 1 1 280px; display: flex; flex-direction: column; gap: 6px; }
+  .ftr__brand img { width: 306px; max-width: 100%; height: auto; aspect-ratio: 1019 / 240; margin-bottom: 8px; }
+  .ftr__brand span { max-width: 44ch; }
+  .ftr__col { flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px; }
+  .ftr__h {
+    font-size: 12px; font-weight: 700;
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    color: var(--navy-300);
+  }
+  .ftr__col a { color: var(--text-on-dark); }
+  .ftr__col a:hover { color: var(--white); }
+  .ftr__legal {
+    border-top: 1px solid rgb(255 255 255 / .12);
+    padding-top: 18px;
+    display: flex; flex-wrap: wrap; justify-content: space-between;
+    gap: 8px 24px; font-size: 13px;
+  }
+</style>

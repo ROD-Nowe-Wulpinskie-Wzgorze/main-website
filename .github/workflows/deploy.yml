@@ -1,0 +1,75 @@
+name: Build and deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # Hourly, at :23 to avoid the on-the-hour runner surge.
+    # GitHub disables scheduled workflows after 60 days with no repo activity —
+    # any small commit on main resets the timer. See README.
+    - cron: '23 * * * *'
+
+permissions:
+  pages: write
+  id-token: write
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Fetch Facebook posts
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
+          # Writes the fallback output, then fails the job so GitHub emails us.
+          FAIL_ON_FALLBACK: '1'
+        id: fetch
+        continue-on-error: true
+        run: node scripts/fetch-posts.mjs
+
+      - name: Build Astro
+        run: npx astro build
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Mark job failed if the Graph fetch fell back
+        if: steps.fetch.outcome == 'failure'
+        run: |
+          echo "::error title=Facebook fetch failed::The deploy continued with the fallback posts. Replace FB_PAGE_TOKEN."
+          exit 1
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    # Deploy even if the build job ended "failed" because of the fallback — the
+    # Pages artifact uploaded in the build step is what gets published.
+    if: always() && needs.build.result != 'cancelled'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

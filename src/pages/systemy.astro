@@ -1,0 +1,146 @@
+---
+import Base from "../layouts/Base.astro";
+import site from "../../content/site.json";
+
+const steps = (site.panel.steps as Array<{title: string; text: string}>).map((s, i) => ({
+  n: String(i + 1), ...s,
+}));
+---
+<Base title="Systemy" description="Panel działkowca ISAD i instrukcja pierwszego logowania." active="systemy">
+  <div class="page-header">
+    <span class="eyebrow">Dla działkowców</span>
+    <h1>Systemy wewnętrzne</h1>
+    <p class="lead">Narzędzia stowarzyszenia dostępne dla członków, z instrukcją pierwszego logowania.</p>
+  </div>
+
+  <section class="hero">
+    <div aria-hidden="true" class="hero__mark">
+      <span class="hero__letter hero__letter--navy">I</span>
+      <span class="hero__letter hero__letter--green">S</span>
+      <span class="hero__letter hero__letter--green">A</span>
+      <span class="hero__letter hero__letter--navy">D</span>
+    </div>
+    <div class="hero__text">
+      <span class="hero__wordmark">ISAD</span>
+      <span class="hero__full">Internetowy System Administrowania Działkami</span>
+      <p class="hero__p">Panel działkowca stowarzyszenia. {site.panel.summary}</p>
+    </div>
+    <div class="hero__cta">
+      <a class="btn btn-green" href={site.panel.url}>
+        Otwórz panel ISAD
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+      </a>
+      <span class="hero__host">{site.panel.host}</span>
+    </div>
+  </section>
+
+  <div class="layout">
+    <section class="card login">
+      <div class="login__head"><h2>Pierwsze logowanie</h2></div>
+      <ol class="plain login__list">
+        {steps.map((s) => (
+          <li class="login__item">
+            <span class="login__n tnum">{s.n}</span>
+            <span class="login__text">
+              <span class="login__title">{s.title}</span>
+              <span class="login__body">{s.text}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+      <div class="login__shot">
+        <div class="shot" aria-label="Zrzut ekranu logowania">Zrzut ekranu logowania</div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="warn">
+        <h2>Problem z logowaniem?</h2>
+        <p>Napisz na {site.email} i podaj numer działki.</p>
+      </div>
+      <div class="card card--pad safe">
+        <h2>Bezpieczeństwo</h2>
+        <p>Przed zalogowaniem sprawdź, czy w pasku adresu widnieje {site.panel.host}.</p>
+      </div>
+    </aside>
+  </div>
+</Base>
+
+<style>
+  .hero {
+    background: var(--navy-900);
+    border-radius: var(--radius-lg);
+    padding: var(--space-7);
+    display: flex; flex-wrap: wrap; align-items: center;
+    gap: 28px 40px;
+    color: var(--text-on-dark);
+  }
+  .hero__mark {
+    width: 112px; height: 112px; flex: none;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    place-items: center;
+    font-family: var(--font-display);
+    font-size: 50px; line-height: 1;
+  }
+  .hero__letter { color: transparent; -webkit-text-stroke: 1.5px currentColor; }
+  .hero__letter--navy { color: var(--navy-300); -webkit-text-stroke-color: var(--navy-300); }
+  .hero__letter--green { color: var(--green-400); -webkit-text-stroke-color: var(--green-400); }
+
+  .hero__text { flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .hero__wordmark {
+    font-family: var(--font-display);
+    font-size: 34px; line-height: 1; color: var(--white);
+    letter-spacing: 0.02em;
+  }
+  .hero__full {
+    font-size: 13px; font-weight: 600;
+    letter-spacing: var(--tracking-caps); text-transform: uppercase;
+    color: var(--text-on-dark-muted);
+  }
+  .hero__p { margin: 6px 0 0; max-width: 56ch; color: var(--navy-200); }
+  .hero__cta { display: flex; flex-direction: column; gap: 8px; }
+  .hero__cta .btn { height: 48px; padding: 0 22px; font-size: var(--size-md); }
+  .hero__host { font-size: 13px; color: var(--text-on-dark-muted); text-align: center; }
+
+  .layout { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+  .login { flex: 999 1 560px; min-width: 0; overflow: hidden; }
+  .login__head { padding: 16px var(--space-6); border-bottom: 1px solid var(--border-subtle); }
+  .login__head h2 { margin: 0; font-size: var(--size-xl); font-weight: 700; color: var(--navy-900); }
+  .login__list { padding: 8px var(--space-6) 16px; display: flex; flex-direction: column; }
+  .login__item { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--ink-100); }
+  .login__item:last-child { border-bottom: 0; }
+  .login__n {
+    width: 32px; height: 32px; flex: none;
+    border-radius: var(--radius-pill);
+    background: var(--navy-100); color: var(--navy-700);
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .login__text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .login__title { font-size: 17px; font-weight: 700; color: var(--navy-900); }
+  .login__body { color: var(--ink-600); }
+  .login__shot { padding: 20px var(--space-6) var(--space-6); }
+  .shot {
+    width: 100%; aspect-ratio: 16 / 9;
+    border-radius: var(--radius-card);
+    background: var(--ink-100);
+    border: 1px solid var(--border-subtle);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--ink-500); font-weight: 600;
+  }
+
+  .side { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+  .warn {
+    background: var(--clay-100);
+    border: 1px solid var(--clay-300);
+    border-radius: var(--radius-card);
+    padding: var(--space-5);
+    display: flex; flex-direction: column; gap: 8px;
+    color: var(--clay-800);
+  }
+  .warn h2 { margin: 0; font-size: var(--size-lg); font-weight: 700; color: var(--clay-800); }
+  .warn p { margin: 0; font-size: 15px; }
+  .safe { display: flex; flex-direction: column; gap: 8px; }
+  .safe h2 { margin: 0; font-size: var(--size-lg); font-weight: 700; color: var(--navy-900); }
+  .safe p { margin: 0; font-size: 15px; color: var(--ink-600); }
+</style>

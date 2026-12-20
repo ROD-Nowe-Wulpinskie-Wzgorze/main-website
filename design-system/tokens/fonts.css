@@ -1,0 +1,4 @@
+/* ISAD webfonts — files shipped in assets/fonts/ */
+@font-face{font-family:"Black Ops One";src:url("../assets/fonts/BlackOpsOne-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Sofia Sans";src:url("../assets/fonts/SofiaSans-VariableFont_wght.ttf") format("truetype-variations");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Sofia Sans";src:url("../assets/fonts/SofiaSans-Italic-VariableFont_wght.ttf") format("truetype-variations");font-weight:100 900;font-style:italic;font-display:swap}

@@ -1,0 +1,36 @@
+:root{
+/* ── Base ramp: Navy (institutional core) ───────────────── */
+--navy-950:#050D1F;--navy-900:#0B1B3A;--navy-800:#10254E;--navy-700:#163465;--navy-600:#1D4283;--navy-500:#2455A6;--navy-400:#4E7DC9;--navy-300:#8FAEDD;--navy-200:#C4D5F0;--navy-100:#E7EEFA;--navy-50:#F3F7FD;
+/* ── Base ramp: Garden green (complement, from the mark) ── */
+--green-900:#0F3A20;--green-800:#175430;--green-700:#1F6A3C;--green-600:#2E7D46;--green-500:#3A9457;--green-400:#63B078;--green-300:#95CDA5;--green-200:#C6E5CF;--green-100:#E4F3E9;
+/* ── Base ramp: Clay (earthy orange accent) ─────────────── */
+--clay-900:#5C2E0E;--clay-800:#7E4318;--clay-700:#A65A26;--clay-600:#C4712F;--clay-500:#D98E4F;--clay-400:#E5A972;--clay-300:#EFC69F;--clay-200:#F7E0C9;--clay-100:#FBEDE0;
+/* ── Base ramp: Neutrals (cool-tinted, never pure grey) ─── */
+--ink-900:#111927;--ink-800:#1A2233;--ink-700:#2A3446;--ink-600:#3C4658;--ink-500:#5A6577;--ink-400:#7C8798;--ink-300:#A9B4C6;--ink-200:#DCE3ED;--ink-100:#EDF1F7;--ink-50:#F7F9FC;--white:#FFFFFF;
+/* ── Base: signal red (destructive only) ────────────────── */
+--red-700:#8E1D17;--red-600:#B3261E;--red-500:#D6453C;--red-100:#FCE9E7;
+
+/* ── Semantic: text ─────────────────────────────────────── */
+--text-strong:var(--navy-900);--text-body:var(--ink-800);--text-muted:var(--ink-500);--text-faint:var(--ink-400);
+--text-on-dark:#EAF0FA;--text-on-dark-muted:#9EB0CE;--text-on-accent:var(--white);
+--text-link:var(--navy-500);--text-link-hover:var(--navy-700);
+/* ── Semantic: surfaces ─────────────────────────────────── */
+--surface-page:var(--ink-50);--surface-card:var(--white);--surface-sunken:var(--ink-100);--surface-raised:var(--white);
+--surface-shell:var(--navy-900);--surface-shell-hover:#16294C;--surface-shell-active:var(--navy-700);
+--surface-brand:var(--navy-500);--surface-brand-hover:var(--navy-600);--surface-brand-press:var(--navy-700);
+--surface-brand-soft:var(--navy-100);--surface-green-soft:var(--green-100);--surface-clay-soft:var(--clay-100);
+--surface-overlay:rgb(11 27 58 / .55);
+/* ── Semantic: borders ──────────────────────────────────── */
+--border-subtle:var(--ink-200);--border-default:var(--ink-300);--border-strong:var(--ink-400);
+--border-brand:var(--navy-400);--border-on-dark:rgb(255 255 255 / .12);
+--focus-ring:var(--navy-400);
+/* ── Semantic: status ───────────────────────────────────── */
+--status-ok-fg:var(--green-700);--status-ok-bg:var(--green-100);--status-ok-border:var(--green-300);
+--status-warn-fg:var(--clay-800);--status-warn-bg:var(--clay-100);--status-warn-border:var(--clay-300);
+--status-info-fg:var(--navy-700);--status-info-bg:var(--navy-100);--status-info-border:var(--navy-300);
+--status-danger-fg:var(--red-700);--status-danger-bg:var(--red-100);--status-danger-border:#F1B7B3;
+--status-neutral-fg:var(--ink-600);--status-neutral-bg:var(--ink-100);--status-neutral-border:var(--ink-200);
+/* ── Data visualisation: navy → green → clay, in order ─── */
+--chart-1:var(--navy-500);--chart-2:var(--green-600);--chart-3:var(--clay-600);--chart-4:var(--navy-300);--chart-5:var(--green-400);--chart-6:var(--clay-400);
+--chart-grid:var(--ink-200);--chart-axis:var(--ink-400);
+}

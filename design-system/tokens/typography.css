@@ -1,0 +1,27 @@
+:root{
+--font-display:"Black Ops One","Sofia Sans",system-ui,sans-serif;
+--font-core:"Sofia Sans","Segoe UI",system-ui,sans-serif;
+--font-mono:ui-monospace,Menlo,Consolas,monospace;
+--font-numeric:var(--font-core);
+
+/* Type scale — 1.25 ratio off a 16px body, rounded to whole px */
+--size-3xs:11px;--size-2xs:12px;--size-xs:13px;--size-sm:14px;--size-md:16px;--size-lg:18px;--size-xl:21px;--size-2xl:26px;--size-3xl:32px;--size-4xl:40px;--size-5xl:52px;--size-6xl:68px;
+--leading-tight:1.1;--leading-snug:1.25;--leading-normal:1.5;--leading-relaxed:1.65;
+--weight-regular:400;--weight-medium:500;--weight-semibold:600;--weight-bold:700;--weight-black:900;
+--tracking-display:.02em;--tracking-tight:-.01em;--tracking-normal:0;--tracking-eyebrow:.14em;--tracking-caps:.06em;
+
+/* Composed roles */
+--type-wordmark:400 var(--size-2xl)/1 var(--font-display);
+--type-display:400 var(--size-4xl)/var(--leading-tight) var(--font-display);
+--type-h1:700 var(--size-3xl)/var(--leading-snug) var(--font-core);
+--type-h2:700 var(--size-2xl)/var(--leading-snug) var(--font-core);
+--type-h3:600 var(--size-xl)/var(--leading-snug) var(--font-core);
+--type-h4:600 var(--size-lg)/var(--leading-snug) var(--font-core);
+--type-body:400 var(--size-md)/var(--leading-normal) var(--font-core);
+--type-body-sm:400 var(--size-sm)/var(--leading-normal) var(--font-core);
+--type-label:600 var(--size-sm)/1.35 var(--font-core);
+--type-caption:400 var(--size-2xs)/1.4 var(--font-core);
+--type-eyebrow:700 var(--size-2xs)/1.2 var(--font-core);
+--type-metric:700 var(--size-3xl)/1.05 var(--font-core);
+--type-mono:400 var(--size-xs)/1.5 var(--font-mono);
+}

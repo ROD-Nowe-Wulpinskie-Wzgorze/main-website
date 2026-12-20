@@ -1,0 +1,10 @@
+:root{
+/* 4px base grid */
+--space-0:0;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-7:32px;--space-8:40px;--space-9:48px;--space-10:64px;--space-11:80px;--space-12:112px;
+/* Layout */
+--gutter-page:32px;--gutter-page-sm:20px;--content-max:1240px;--prose-max:68ch;
+--shell-sidebar:248px;--shell-sidebar-collapsed:64px;--shell-topbar:60px;
+/* Component paddings */
+--pad-card:20px;--pad-card-lg:28px;--pad-control-x:14px;--pad-control-y:9px;--pad-cell-x:16px;--pad-cell-y:12px;
+--row-h-sm:32px;--row-h-md:38px;--row-h-lg:46px;
+}

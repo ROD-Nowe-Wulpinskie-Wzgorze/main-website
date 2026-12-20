@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Strona główna</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Ops+One&amp;family=Sofia+Sans:ital,wght@0,400..800;1,400..800&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #F7F9FC; color: #1A2233; font-family: 'Sofia Sans', 'Segoe UI', system-ui, sans-serif; font-size: 16px; line-height: 1.5">
+  <dc-import name="Header" active="start" hint-size="100%,72px"></dc-import>
+  <main style="flex: 1; width: 100%; max-width: 1240px; margin: 0 auto; padding: 40px 24px 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 48px">
+
+    <section style="display: flex; flex-wrap: wrap; align-items: center; gap: 32px 48px">
+      <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+        <img src="/_blob/c2eab24fd462ebefad9889997cdf0c71" alt="Odznaka ROD NWW" style="width: 96px; height: 96px; display: block">
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #2E7D46">Rodzinny Ogród Działkowy · Majdy · zał. 1978</span>
+        <h1 style="margin: 0; font-size: clamp(34px, 5vw, 52px); font-weight: 800; line-height: 1.08; letter-spacing: -0.015em; color: #0B1B3A">Nowe Wulpińskie Wzgórze</h1>
+        <p style="margin: 0; max-width: 58ch; font-size: 18px; color: #3C4658">Samorządna organizacja społeczna non profit, zrzeszająca użytkowników działek ROD położonych we wsi Majdy nad Jeziorem Wulpińskim.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px">
+          <a href="Ogloszenia.dc.html" style="display: inline-flex; align-items: center; height: 46px; padding: 0 20px; border-radius: 5px; background: #2455A6; color: #FFFFFF; font-weight: 600; text-decoration: none">Aktualne ogłoszenia</a>
+          <a href="Systemy.dc.html" style="display: inline-flex; align-items: center; height: 46px; padding: 0 20px; border-radius: 5px; background: #FFFFFF; border: 1px solid #A9B4C6; color: #0B1B3A; font-weight: 600; text-decoration: none; box-sizing: border-box">Jak korzystać z panelu ISAD</a>
+        </div>
+      </div>
+      <div style="flex: 1 1 380px; min-width: 0">
+        <div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; background: #E4F3E9; border: 1px solid #C6E5CF; display: flex; align-items: center; justify-content: center; color: #1F6A3C; font-weight: 600">Zdjęcie ogrodu</div>
+      </div>
+    </section>
+
+    <section aria-label="Na skróty" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+      <a href="Dokumenty.dc.html" style="display: flex; flex-direction: column; gap: 8px; padding: 20px; background: #FFFFFF; border: 1px solid #DCE3ED; border-radius: 8px; box-shadow: 0 1px 1px rgb(11 27 58 / .05); text-decoration: none; color: inherit">
+        <span style="width: 40px; height: 40px; border-radius: 8px; background: #E7EEFA; color: #2455A6; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg></span>
+        <span style="font-size: 18px; font-weight: 700; color: #0B1B3A">Dokumenty</span>
+        <span style="font-size: 15px; color: #5A6577">Regulamin ogrodu i statut stowarzyszenia do przeczytania i pobrania.</span>
+      </a>
+      <a href="Systemy.dc.html" style="display: flex; flex-direction: column; gap: 8px; padding: 20px; background: #FFFFFF; border: 1px solid #DCE3ED; border-radius: 8px; box-shadow: 0 1px 1px rgb(11 27 58 / .05); text-decoration: none; color: inherit">
+        <span style="width: 40px; height: 40px; border-radius: 8px; background: #E4F3E9; color: #1F6A3C; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg></span>
+        <span style="font-size: 18px; font-weight: 700; color: #0B1B3A">Panel działkowca</span>
+        <span style="font-size: 15px; color: #5A6577">Konto działkowca w systemie ISAD i instrukcja logowania.</span>
+      </a>
+      <a href="Kontakt.dc.html" style="display: flex; flex-direction: column; gap: 8px; padding: 20px; background: #FFFFFF; border: 1px solid #DCE3ED; border-radius: 8px; box-shadow: 0 1px 1px rgb(11 27 58 / .05); text-decoration: none; color: inherit">
+        <span style="width: 40px; height: 40px; border-radius: 8px; background: #FBEDE0; color: #A65A26; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg></span>
+        <span style="font-size: 18px; font-weight: 700; color: #0B1B3A">Kontakt z zarządem</span>
+        <span style="font-size: 15px; color: #5A6577">E-mail, dyżury zarządu i dojazd do ogrodu.</span>
+      </a>
+    </section>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+      <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+          <h2 style="margin: 0; font-size: 26px; font-weight: 700; color: #0B1B3A">Najnowsze ogłoszenia</h2>
+          <a href="Ogloszenia.dc.html" style="font-weight: 600; color: #2455A6; text-decoration: none">Wszystkie ogłoszenia →</a>
+        </div>
+        <sc-for list="{{posts}}" as="post" hint-placeholder-count="3">
+          <article style="background: #FFFFFF; border: 1px solid #DCE3ED; border-radius: 8px; box-shadow: 0 1px 1px rgb(11 27 58 / .05); padding: 20px; display: flex; flex-direction: column; gap: 10px">
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; color: #5A6577">
+              <span style="font-variant-numeric: tabular-nums">{{post.date}}</span>
+              <span style="display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 999px; background: #E7EEFA; color: #163465; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase">Facebook</span>
+            </div>
+            <h3 style="margin: 0; font-size: 19px; font-weight: 700; line-height: 1.3; color: #0B1B3A">{{post.lead}}</h3>
+            <p style="margin: 0; color: #3C4658; max-width: 68ch">{{post.excerpt}}</p>
+            <a href="Ogloszenia.dc.html" style="font-size: 15px; font-weight: 600; color: #2455A6; text-decoration: none">Czytaj dalej</a>
+          </article>
+        </sc-for>
+      </div>
+      <aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <div style="background: #FFFFFF; border: 1px solid #DCE3ED; border-radius: 8px; box-shadow: 0 1px 1px rgb(11 27 58 / .05); overflow: hidden">
+          <div style="padding: 16px 20px; border-bottom: 1px solid #DCE3ED">
+            <h2 style="margin: 0; font-size: 18px; font-weight: 700; color: #0B1B3A">Dane do przelewu</h2>
+          </div>
+          <div style="padding: 20px; display: flex; flex-direction: column; gap: 14px">
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A6577">Numer konta</span>
+              <span style="font-size: 18px; font-weight: 700; color: #0B1B3A; font-variant-numeric: tabular-nums; letter-spacing: 0.01em">87 1020 3541 0000 5702 0250 9602</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A6577">Tytuł przelewu</span>
+              <span style="font-size: 15px; color: #3C4658">Numer działki oraz nazwy i kwoty wnoszonych opłat.</span>
+            </div>
+          </div>
+          <div style="padding: 12px 20px; border-top: 1px solid #DCE3ED; background: #EDF1F7; font-size: 14px; color: #5A6577">Pytania o rozliczenia: biuro@nowewulpinskiewzgorze.org</div>
+        </div>
+        <div style="background: #FFFFFF; border: 1px solid #DCE3ED; border-radius: 8px; box-shadow: 0 1px 1px rgb(11 27 58 / .05); padding: 20px; display: flex; flex-direction: column; gap: 10px">
+          <h2 style="margin: 0; font-size: 18px; font-weight: 700; color: #0B1B3A">Dyżury zarządu</h2>
+          <span style="font-size: 15px; color: #3C4658">[DNI I GODZINY DYŻURÓW]</span>
+          <span style="font-size: 15px; color: #3C4658">Majdy 225 · biuro@nowewulpinskiewzgorze.org</span>
+        </div>
+      </aside>
+    </section>
+  </main>
+  <dc-import name="Footer" hint-size="100%,300px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      posts: [
+        { date: '26.08.2025', lead: 'Wywóz gałęzi – jesień 2025', excerpt: 'Od 27 sierpnia do 8 września 2025 r. włącznie można składować gałęzie w wyznaczonym miejscu na parkingu przy bramie głównej. Inne odpady są zabronione.' },
+        { date: '08.06.2025', lead: 'Opłaty na rok 2025', excerpt: 'Walne Zebranie z 7 czerwca 2025 r. ustaliło wysokość opłaty ogrodowej, składki członkowskiej i jednorazowej opłaty na nową pompę do poboru wody z jeziora.' },
+        { date: '25.05.2025', lead: 'Walne Zebranie Sprawozdawcze – 7 czerwca 2025', excerpt: 'Zebranie odbędzie się na parkingu głównym ogrodu. I termin o 10:00, II termin o 10:30. Prosimy o przybycie z własnym krzesłem i długopisem.' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "zarzad": [
+    {
+      "role": "Prezes zarządu",
+      "name": "[Imię i nazwisko]"
+    },
+    {
+      "role": "Wiceprezes zarządu",
+      "name": "[Imię i nazwisko]"
+    },
+    {
+      "role": "Sekretarz",
+      "name": "[Imię i nazwisko]"
+    },
+    {
+      "role": "Skarbnik",
+      "name": "[Imię i nazwisko]"
+    }
+  ],
+  "komisjaRewizyjna": [
+    {
+      "role": "Przewodniczący",
+      "name": "[Imię i nazwisko]"
+    },
+    {
+      "role": "Członek komisji",
+      "name": "[Imię i nazwisko]"
+    },
+    {
+      "role": "Członek komisji",
+      "name": "[Imię i nazwisko]"
+    }
+  ],
+  "_note": "Role structure is a placeholder; confirm with Kacper (TODO.md)."
+}

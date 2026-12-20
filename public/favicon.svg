@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img"><title>ROD NWW — znak</title>
+<defs><clipPath id="d"><circle cx="120" cy="120" r="120"/></clipPath></defs>
+<g clip-path="url(#d)"><rect width="240" height="240" fill="#E7EEFA"/>
+<circle cx="160" cy="92" r="34" fill="#C4712F"/>
+<path d="M-10 186 C 30 120, 80 96, 120 96 C 165 96, 215 128, 250 186 Z" fill="#2E7D46"/>
+<rect x="0" y="184" width="240" height="60" fill="#2455A6"/></g>
+</svg>

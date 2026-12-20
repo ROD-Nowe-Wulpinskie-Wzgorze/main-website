@@ -1,0 +1,252 @@
+---
+import Base from "../layouts/Base.astro";
+import rawDocs from "../../content/documents.json";
+import { toDoc } from "../lib/drive";
+
+const docs = (rawDocs as Array<{title: string; driveUrl: string; updated: string}>).map(toDoc);
+const first = docs.find((d) => !d.placeholder) ?? docs[0];
+---
+<Base title="Dokumenty" description="Regulamin ogrodu, statut i inne publiczne dokumenty stowarzyszenia." active="dokumenty">
+  <div class="page-header">
+    <span class="eyebrow">Przepisy wewnętrzne</span>
+    <h1>Dokumenty</h1>
+    <p class="lead">Dokumenty publiczne stowarzyszenia. Wybierz plik, aby przeczytać go na stronie, lub pobierz go jako PDF.</p>
+  </div>
+
+  <div class="layout">
+    <nav class="list card" aria-label="Lista dokumentów">
+      <div class="list__h">Pliki · <span class="tnum">{docs.length}</span></div>
+      <ul class="plain list__ul">
+        {docs.map((d, i) => (
+          <li>
+            {d.placeholder ? (
+              <span class={`list__item ${i === 0 ? "is-active" : ""} is-disabled`} aria-disabled="true">
+                <span class="list__ico list__ico--off">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+                </span>
+                <span class="list__text">
+                  <span class="list__name">{d.title}</span>
+                  <span class="list__meta">PDF · {d.updatedLabel}</span>
+                </span>
+              </span>
+            ) : (
+              <a class={`list__item ${d.id === first.id ? "is-active" : ""}`} href={`#${d.id}`} data-doc-link={d.id}>
+                <span class={`list__ico ${d.id === first.id ? "list__ico--on" : "list__ico--off"}`}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+                </span>
+                <span class="list__text">
+                  <span class="list__name">{d.title}</span>
+                  <span class="list__meta">PDF · {d.updatedLabel}</span>
+                </span>
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+      <div class="list__foot">Nowe pliki pojawią się tutaj po dodaniu ich przez zarząd do folderu na Dysku Google.</div>
+    </nav>
+
+    <section aria-label="Podgląd dokumentu" class="preview">
+      {docs.map((d) => (
+        <article
+          class={`doc card ${d.id === first.id ? "is-visible" : ""}`}
+          id={d.id}
+          data-doc-panel={d.id}
+        >
+          <div class="doc__head">
+            <h2 class="doc__title">{d.title}</h2>
+            {!d.placeholder ? (
+              <>
+                <a class="btn btn-sm btn-secondary" href={d.open} rel="external" target="_blank">Otwórz w nowej karcie</a>
+                <a class="btn btn-sm btn-primary" href={d.download}>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+                  Pobierz
+                </a>
+              </>
+            ) : (
+              <span class="doc__soon">Plik pojawi się wkrótce</span>
+            )}
+          </div>
+
+          <div class="doc__viewport">
+            {d.placeholder ? (
+              <div class="paper">
+                <span class="paper__eyebrow">Stowarzyszenie ROD „Nowe Wulpińskie Wzgórze”</span>
+                <span class="paper__h">{d.title}</span>
+                <span class="paper__bar paper__bar--100"></span>
+                <span class="paper__bar paper__bar--94"></span>
+                <span class="paper__bar paper__bar--97"></span>
+                <span class="paper__bar paper__bar--62"></span>
+                <span class="paper__bar paper__bar--100"></span>
+                <span class="paper__bar paper__bar--91"></span>
+                <span class="paper__bar paper__bar--96"></span>
+                <span class="paper__bar paper__bar--48"></span>
+                <span class="paper__foot">Dokument zostanie udostępniony tutaj po przekazaniu przez zarząd.</span>
+              </div>
+            ) : (
+              <div class="placeholder" data-doc-placeholder={d.id}>
+                <div class="paper">
+                  <span class="paper__eyebrow">Stowarzyszenie ROD „Nowe Wulpińskie Wzgórze”</span>
+                  <span class="paper__h">{d.title}</span>
+                  <span class="paper__bar paper__bar--100"></span>
+                  <span class="paper__bar paper__bar--94"></span>
+                  <span class="paper__bar paper__bar--97"></span>
+                  <span class="paper__bar paper__bar--62"></span>
+                  <span class="paper__bar paper__bar--100"></span>
+                  <span class="paper__bar paper__bar--91"></span>
+                  <span class="paper__bar paper__bar--96"></span>
+                  <span class="paper__bar paper__bar--48"></span>
+                  <span class="paper__foot">Podgląd z Dysku Google wyświetli się tutaj.</span>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-primary doc__show"
+                  data-doc-show={d.id}
+                  data-src={d.preview}
+                >Pokaż podgląd</button>
+              </div>
+            )}
+          </div>
+        </article>
+      ))}
+    </section>
+  </div>
+
+  <script>
+    // Progressive enhancement: switch between documents, load Drive iframe on demand.
+    const links = document.querySelectorAll<HTMLAnchorElement>("[data-doc-link]");
+    const panels = document.querySelectorAll<HTMLElement>("[data-doc-panel]");
+    const show = (id: string) => {
+      panels.forEach((p) => p.classList.toggle("is-visible", p.dataset.docPanel === id));
+      links.forEach((l) => {
+        const active = l.dataset.docLink === id;
+        l.classList.toggle("is-active", active);
+        const ico = l.querySelector(".list__ico");
+        if (ico) {
+          ico.classList.toggle("list__ico--on", active);
+          ico.classList.toggle("list__ico--off", !active);
+        }
+      });
+    };
+    links.forEach((l) => {
+      l.addEventListener("click", (e) => {
+        e.preventDefault();
+        const id = l.dataset.docLink!;
+        show(id);
+        history.replaceState(null, "", `#${id}`);
+      });
+    });
+    if (location.hash) {
+      const id = location.hash.replace(/^#/, "");
+      if (document.querySelector(`[data-doc-panel="${CSS.escape(id)}"]`)) show(id);
+    }
+
+    document.querySelectorAll<HTMLButtonElement>("[data-doc-show]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.docShow!;
+        const src = btn.dataset.src!;
+        const host = document.querySelector<HTMLElement>(`[data-doc-placeholder="${CSS.escape(id)}"]`);
+        if (!host) return;
+        const frame = document.createElement("iframe");
+        frame.src = src;
+        frame.title = "Podgląd dokumentu z Dysku Google";
+        frame.loading = "lazy";
+        frame.setAttribute("allow", "autoplay");
+        frame.referrerPolicy = "no-referrer";
+        frame.className = "drive-frame";
+        host.replaceWith(frame);
+      });
+    });
+  </script>
+</Base>
+
+<style>
+  .layout { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+  .list { flex: 1 1 300px; min-width: 0; overflow: hidden; }
+  .list__h {
+    padding: 14px 20px; border-bottom: 1px solid var(--border-subtle);
+    font-size: 12px; font-weight: 700;
+    letter-spacing: var(--tracking-caps); text-transform: uppercase;
+    color: var(--ink-500);
+  }
+  .list__ul { display: flex; flex-direction: column; }
+  .list__item {
+    width: 100%;
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--white);
+    text-decoration: none; color: inherit;
+    text-align: left;
+  }
+  .list__item.is-active { background: var(--navy-100); box-shadow: inset 3px 0 0 var(--navy-500); }
+  .list__item.is-disabled { opacity: .7; cursor: not-allowed; }
+  .list__ico {
+    width: 36px; height: 36px; flex: none;
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .list__ico--on { background: var(--white); color: var(--navy-500); }
+  .list__ico--off { background: var(--ink-100); color: var(--ink-500); }
+  .list__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .list__name { font-size: var(--size-md); font-weight: 700; color: var(--navy-900); }
+  .list__meta { font-size: 13px; color: var(--ink-500); }
+  .list__foot {
+    padding: 14px 20px; background: var(--ink-100);
+    font-size: var(--size-sm); color: var(--ink-500);
+  }
+
+  .preview { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+  .doc { overflow: hidden; display: none; flex-direction: column; }
+  .doc.is-visible { display: flex; }
+  .doc__head {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 12px;
+    padding: 14px 20px; border-bottom: 1px solid var(--border-subtle);
+  }
+  .doc__title { margin: 0; font-size: var(--size-lg); font-weight: 700; color: var(--navy-900); flex: 1 1 200px; }
+  .doc__soon {
+    display: inline-flex; align-items: center; height: 36px; padding: 0 12px;
+    border-radius: var(--radius-sm);
+    background: var(--clay-100); color: var(--clay-800);
+    font-size: var(--size-sm); font-weight: 600;
+  }
+  .doc__viewport {
+    background: var(--border-subtle);
+    padding: 28px 20px;
+    display: flex; justify-content: center;
+  }
+
+  .paper {
+    width: 100%; max-width: 520px; aspect-ratio: 210 / 297;
+    background: var(--white);
+    box-shadow: var(--shadow-md);
+    padding: 8% 9%;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .paper__eyebrow {
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-500); text-align: center;
+  }
+  .paper__h { font-size: 22px; font-weight: 800; color: var(--navy-900); text-align: center; margin-bottom: 12px; }
+  .paper__bar { height: 8px; border-radius: 2px; background: var(--ink-100); display: block; }
+  .paper__bar--100 { width: 100%; }
+  .paper__bar--97  { width: 97%; }
+  .paper__bar--96  { width: 96%; }
+  .paper__bar--94  { width: 94%; }
+  .paper__bar--91  { width: 91%; }
+  .paper__bar--62  { width: 62%; }
+  .paper__bar--48  { width: 48%; }
+  .paper__foot { margin-top: auto; font-size: 12px; color: var(--ink-400); text-align: center; }
+
+  .placeholder { display: flex; flex-direction: column; gap: 16px; align-items: center; width: 100%; }
+  .doc__show { margin-top: 8px; }
+  :global(.drive-frame) {
+    width: 100%;
+    max-width: 680px;
+    aspect-ratio: 210 / 297;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    background: var(--white);
+  }
+</style>

@@ -1,0 +1,160 @@
+---
+export interface Props {
+  active?: "start" | "ogloszenia" | "dokumenty" | "zarzad" | "kontakt" | "systemy";
+}
+const { active } = Astro.props;
+
+const items = [
+  { id: "ogloszenia", label: "Ogłoszenia", href: "/ogloszenia/" },
+  { id: "dokumenty",  label: "Dokumenty",  href: "/dokumenty/"  },
+  { id: "zarzad",     label: "Zarząd",     href: "/zarzad/"     },
+  { id: "kontakt",    label: "Kontakt",    href: "/kontakt/"    },
+  { id: "systemy",    label: "Systemy",    href: "/systemy/"    },
+];
+---
+<header class="hdr">
+  <div class="hdr__inner">
+    <a href="/" class="hdr__brand" aria-label="Strona główna ROD Nowe Wulpińskie Wzgórze">
+      <img src="/brand/svg/rod-nww-znak.svg" alt="" width="40" height="40" />
+      <span class="hdr__brand-text">
+        <span class="hdr__eyebrow">Stowarzyszenie ROD</span>
+        <span class="hdr__name">Nowe Wulpińskie Wzgórze</span>
+      </span>
+    </a>
+
+    <details class="hdr__nav" id="nav">
+      <summary class="hdr__toggle" aria-label="Menu">
+        <svg class="hdr__ico-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+        <svg class="hdr__ico-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </summary>
+      <nav aria-label="Główna nawigacja" class="hdr__links">
+        {items.map((it) => (
+          <a
+            href={it.href}
+            class={`hdr__link ${active === it.id ? "is-active" : ""}`}
+            aria-current={active === it.id ? "page" : undefined}
+          >{it.label}</a>
+        ))}
+        <a class="hdr__panel" href="https://panel.nowewulpinskiewzgorze.org">
+          Panel ISAD
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+        </a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  .hdr {
+    background: var(--surface-shell);
+    color: var(--text-on-dark);
+    font-family: var(--font-core);
+  }
+  .hdr__inner {
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: 0 var(--gutter-page);
+    min-height: 72px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+  }
+  .hdr__brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--white);
+    padding: 14px 0;
+    min-width: 0;
+  }
+  .hdr__brand img { width: 40px; height: 40px; flex: none; display: block; }
+  .hdr__brand-text { display: flex; flex-direction: column; gap: 2px; }
+  .hdr__eyebrow {
+    font-size: 11px; font-weight: 700;
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    color: var(--text-on-dark-muted);
+  }
+  .hdr__name {
+    font-size: 19px; font-weight: 700; line-height: 1.1;
+    letter-spacing: -0.01em; white-space: nowrap;
+  }
+
+  /* Native disclosure nav — JS-free */
+  .hdr__nav { margin-left: auto; }
+  .hdr__nav summary { list-style: none; cursor: pointer; }
+  .hdr__nav summary::-webkit-details-marker { display: none; }
+  .hdr__toggle {
+    width: 44px; height: 44px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: transparent;
+    border: 1px solid rgb(255 255 255 / .18);
+    border-radius: var(--radius-control);
+    color: var(--white);
+  }
+  .hdr__ico-close { display: none; }
+  .hdr__nav[open] .hdr__ico-open { display: none; }
+  .hdr__nav[open] .hdr__ico-close { display: block; }
+
+  .hdr__links {
+    flex-basis: 100%;
+    display: flex; flex-direction: column;
+    padding: 6px 0 18px;
+    gap: 2px;
+    border-top: 1px solid rgb(255 255 255 / .12);
+    margin-top: 8px;
+  }
+  .hdr__link {
+    display: flex; align-items: center;
+    min-height: 48px; padding: 0 12px;
+    font-size: 17px; font-weight: 600;
+    text-decoration: none;
+    border-radius: var(--radius-control);
+    color: var(--navy-200);
+  }
+  .hdr__link.is-active {
+    color: var(--white);
+    background: var(--navy-700);
+    box-shadow: inset 3px 0 0 var(--green-500);
+  }
+  .hdr__link:hover { color: var(--white); background: var(--surface-shell-hover); }
+  .hdr__panel {
+    margin-top: 12px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    height: 46px; border-radius: var(--radius-control);
+    background: var(--green-600); color: var(--white);
+    font-size: 16px; font-weight: 600; text-decoration: none;
+  }
+  .hdr__panel:hover { background: var(--green-700); color: var(--white); }
+
+  @media (min-width: 900px) {
+    .hdr__nav summary { display: none; }
+    .hdr__nav, .hdr__nav[open] { margin-left: auto; }
+    .hdr__links {
+      flex-basis: auto;
+      flex-direction: row;
+      align-items: center;
+      padding: 0;
+      gap: 2px;
+      border-top: 0;
+      margin-top: 0;
+    }
+    .hdr__link {
+      min-height: auto;
+      height: 72px;
+      padding: 0 12px;
+      font-size: 15px;
+      color: var(--navy-200);
+      border-radius: 0;
+    }
+    .hdr__link.is-active {
+      color: var(--white);
+      background: transparent;
+      box-shadow: inset 0 -3px 0 var(--green-500);
+    }
+    .hdr__link:hover { color: var(--white); background: transparent; }
+    .hdr__panel { margin-top: 0; margin-left: 14px; height: 40px; padding: 0 16px; font-size: 15px; }
+  }
+</style>

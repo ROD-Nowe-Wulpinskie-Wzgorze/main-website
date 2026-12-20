@@ -1,0 +1,26 @@
+:root{
+/* Corners — restrained; nothing is a pill except status chips */
+--radius-none:0;--radius-xs:3px;--radius-sm:5px;--radius-md:8px;--radius-lg:12px;--radius-xl:16px;--radius-pill:999px;
+--radius-control:5px;--radius-card:8px;--radius-modal:12px;--radius-chip:999px;
+
+/* Borders */
+--stroke-hairline:1px;--stroke-medium:1.5px;--stroke-accent:3px;
+
+/* Elevation — cool navy-tinted, low and wide. Never black shadows. */
+--shadow-none:none;
+--shadow-xs:0 1px 1px rgb(11 27 58 / .05);
+--shadow-sm:0 1px 2px rgb(11 27 58 / .06),0 1px 3px rgb(11 27 58 / .05);
+--shadow-md:0 2px 4px rgb(11 27 58 / .05),0 6px 14px rgb(11 27 58 / .07);
+--shadow-lg:0 4px 8px rgb(11 27 58 / .06),0 16px 32px rgb(11 27 58 / .10);
+--shadow-focus:0 0 0 3px rgb(78 125 201 / .35);
+--shadow-inset-top:inset 0 1px 0 rgb(255 255 255 / .08);
+
+/* Motion */
+--ease-standard:cubic-bezier(.2,0,.2,1);/* @kind other */--ease-out:cubic-bezier(0,0,.2,1);/* @kind other */--ease-in:cubic-bezier(.4,0,1,1);/* @kind other */
+--dur-instant:80ms;/* @kind other */--dur-fast:140ms;/* @kind other */--dur-normal:220ms;/* @kind other */--dur-slow:360ms;/* @kind other */
+--transition-control:background-color var(--dur-fast) var(--ease-standard),border-color var(--dur-fast) var(--ease-standard),color var(--dur-fast) var(--ease-standard),box-shadow var(--dur-fast) var(--ease-standard);/* @kind other */
+
+/* Effects */
+--blur-overlay:blur(2px);/* @kind other */--blur-glass:blur(12px);/* @kind other */
+--z-sticky:100;/* @kind other */--z-dropdown:300;/* @kind other */--z-overlay:500;/* @kind other */--z-modal:510;/* @kind other */--z-toast:600;/* @kind other */
+}

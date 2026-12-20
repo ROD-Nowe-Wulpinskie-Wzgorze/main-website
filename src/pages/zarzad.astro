@@ -1,0 +1,87 @@
+---
+import Base from "../layouts/Base.astro";
+import site from "../../content/site.json";
+import board from "../../content/board.json";
+
+const { zarzad, komisjaRewizyjna } = board as {
+  zarzad: Array<{role: string; name: string}>;
+  komisjaRewizyjna: Array<{role: string; name: string}>;
+};
+---
+<Base title="Zarząd" description="Skład zarządu i komisji rewizyjnej Stowarzyszenia ROD Nowe Wulpińskie Wzgórze." active="zarzad">
+  <div class="page-header">
+    <span class="eyebrow">Władze stowarzyszenia</span>
+    <h1>Zarząd</h1>
+    <p class="lead">Kadencja {site.termOfOffice}. W sprawach ogrodu prosimy o kontakt mailowy lub osobisty w czasie dyżurów.</p>
+  </div>
+
+  <section class="section">
+    <h2>Zarząd stowarzyszenia</h2>
+    <div class="grid">
+      {zarzad.map((p) => (
+        <div class="person card card--pad">
+          <span class="person__ico icon-tile icon-tile--navy">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+          </span>
+          <span class="person__text">
+            <span class="person__role">{p.role}</span>
+            <span class="person__name">{p.name}</span>
+          </span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Komisja Rewizyjna</h2>
+    <div class="grid">
+      {komisjaRewizyjna.map((p) => (
+        <div class="person card card--pad">
+          <span class="person__ico icon-tile icon-tile--green">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+          </span>
+          <span class="person__text">
+            <span class="person__role">{p.role}</span>
+            <span class="person__name">{p.name}</span>
+          </span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="cta card">
+    <div class="cta__text">
+      <h2>Sprawa do zarządu?</h2>
+      <p>Napisz na adres biura lub przyjdź na dyżur: {site.dutyHours}.</p>
+    </div>
+    <a class="btn btn-primary" href={`mailto:${site.email}`}>{site.email}</a>
+  </section>
+</Base>
+
+<style>
+  .section { display: flex; flex-direction: column; gap: 16px; }
+  .section h2 { margin: 0; font-size: 26px; font-weight: 700; color: var(--navy-900); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .person { display: flex; align-items: center; gap: 16px; }
+  .person__ico { width: 48px; height: 48px; }
+  .person__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .person__role {
+    font-size: 12px; font-weight: 700;
+    letter-spacing: var(--tracking-caps); text-transform: uppercase;
+    color: var(--ink-500);
+  }
+  .person__name { font-size: var(--size-lg); font-weight: 700; color: var(--navy-900); }
+
+  .cta {
+    padding: var(--space-6);
+    display: flex; flex-wrap: wrap; align-items: center;
+    gap: 16px 32px;
+  }
+  .cta__text { flex: 1 1 320px; display: flex; flex-direction: column; gap: 6px; }
+  .cta__text h2 { margin: 0; font-size: var(--size-xl); font-weight: 700; color: var(--navy-900); }
+  .cta__text p { margin: 0; color: var(--ink-600); }
+</style>

@@ -1,0 +1,48 @@
+{
+  "name": "Stowarzyszenie ROD „Nowe Wulpińskie Wzgórze”",
+  "shortName": "Nowe Wulpińskie Wzgórze",
+  "description": "Samorządna organizacja społeczna non profit, zrzeszająca użytkowników działek ROD położonych we wsi Majdy nad Jeziorem Wulpińskim.",
+  "eyebrow": "Rodzinny Ogród Działkowy · Majdy · zał. 1978",
+  "email": "biuro@nowewulpinskiewzgorze.org",
+  "address": {
+    "street": "Majdy 225",
+    "postcode": "[KOD POCZTOWY]",
+    "place": "Majdy",
+    "note": "nad Jeziorem Wulpińskim"
+  },
+  "directions": "[WSKAZÓWKI DOJAZDU]",
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Majdy+225",
+  "dutyHours": "[DNI I GODZINY DYŻURÓW]",
+  "dutyPlace": "[MIEJSCE DYŻURU]",
+  "bankAccount": "87 1020 3541 0000 5702 0250 9602",
+  "transferTitle": "Numer działki oraz nazwy i kwoty wnoszonych opłat.",
+  "facebook": {
+    "url": "https://www.facebook.com/profile.php?id=61567495885747",
+    "pageId": "61567495885747"
+  },
+  "panel": {
+    "url": "https://panel.nowewulpinskiewzgorze.org",
+    "host": "panel.nowewulpinskiewzgorze.org",
+    "summary": "[CO DZIAŁKOWIEC MOŻE ZROBIĆ W PANELU – DO UZUPEŁNIENIA]",
+    "steps": [
+      {
+        "title": "Otwórz panel",
+        "text": "Wejdź na panel.nowewulpinskiewzgorze.org w przeglądarce na komputerze lub telefonie."
+      },
+      {
+        "title": "[KROK LOGOWANIA]",
+        "text": "[Opis: czym działkowiec się loguje – do uzupełnienia]"
+      },
+      {
+        "title": "[KROK WERYFIKACJI]",
+        "text": "[Opis – do uzupełnienia]"
+      },
+      {
+        "title": "[PIERWSZE KROKI W PANELU]",
+        "text": "[Opis – do uzupełnienia]"
+      }
+    ]
+  },
+  "archiveUrl": "https://nowewulpinskiewzgorze.blogspot.com",
+  "termOfOffice": "[LATA KADENCJI]"
+}

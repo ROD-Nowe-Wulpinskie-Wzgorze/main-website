@@ -1,0 +1,64 @@
+---
+import Base from "../layouts/Base.astro";
+import PostCard from "../components/PostCard.astro";
+import site from "../../content/site.json";
+import { loadPosts } from "../lib/posts";
+
+const posts = await loadPosts();
+const firstPage = posts.slice(0, 10);
+const rest = posts.slice(10);
+---
+<Base title="Ogłoszenia" description="Komunikaty zarządu publikowane na profilu stowarzyszenia na Facebooku." active="ogloszenia">
+  <div class="page-header">
+    <span class="eyebrow">Komunikaty zarządu</span>
+    <h1>Ogłoszenia</h1>
+    <p class="lead">Wpisy z profilu stowarzyszenia na Facebooku, pobierane automatycznie. Konto na Facebooku nie jest potrzebne, aby je przeczytać.</p>
+  </div>
+
+  <div class="layout">
+    <div class="feed">
+      {firstPage.map((p) => (
+        <PostCard date={p.dateLabel} lead={p.lead} body={p.body} permalink={p.permalink} />
+      ))}
+      {rest.length > 0 && (
+        <details class="older">
+          <summary class="btn btn-secondary">Starsze ogłoszenia</summary>
+          <div class="older__list">
+            {rest.map((p) => (
+              <PostCard date={p.dateLabel} lead={p.lead} body={p.body} permalink={p.permalink} />
+            ))}
+          </div>
+        </details>
+      )}
+    </div>
+
+    <aside class="side">
+      <div class="card card--pad side__card">
+        <h2>Powiadomienia</h2>
+        <p>Obserwuj profil stowarzyszenia, aby nowe ogłoszenia pojawiały się w aplikacji Facebook.</p>
+        <a class="btn btn-sm btn-primary" href={site.facebook.url}>Otwórz profil</a>
+      </div>
+      <div class="card card--pad side__card">
+        <h2>Archiwum</h2>
+        <p>Ogłoszenia opublikowane do 2025 r. pozostają na poprzedniej stronie.</p>
+        <a class="side__link" href={site.archiveUrl}>Przejdź do archiwum →</a>
+      </div>
+    </aside>
+  </div>
+</Base>
+
+<style>
+  .layout { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+  .feed { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+  .side { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+  .side__card { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .side__card h2 { margin: 0; font-size: var(--size-lg); font-weight: 700; color: var(--navy-900); }
+  .side__card p { margin: 0; font-size: 15px; color: var(--ink-600); }
+  .side__link { font-weight: 600; color: var(--navy-500); }
+
+  .older { align-self: center; display: flex; flex-direction: column; gap: 16px; }
+  .older summary { list-style: none; cursor: pointer; }
+  .older summary::-webkit-details-marker { display: none; }
+  .older[open] summary { display: none; }
+  .older__list { display: flex; flex-direction: column; gap: 16px; }
+</style>

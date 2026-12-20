@@ -1,0 +1,19 @@
+ROD Nowe Wulpińskie Wzgórze — logo (wariant A „Okno”)
+
+svg/   wektorowe pliki główne; tekst zamieniony na krzywe (nie wymagają czcionek)
+  rod-nww-odznaka        pełna odznaka: ROD / NWW / Majdy · 1978 + krajobraz
+  rod-nww-znak           sam krajobraz, bez tekstu (poniżej 96 px, avatar)
+  rod-nww-poziome        odznaka + pełna nazwa (nagłówek strony)
+  *-granat / *-biale     wersje jednokolorowe: granat #0B1B3A / biała (na ciemne tło)
+
+png/   przezroczyste tło; liczba w nazwie = szerokość w px
+
+favicon/   do katalogu głównego strony:
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  icon-192.png i icon-512.png — do site.webmanifest
+  apple-touch-icon.png ma białe tło (iOS zamienia przezroczystość na czarną).
+
+Kolory (ISAD): niebo #E7EEFA · wzgórze #2E7D46 · słońce #C4712F · jezioro #2455A6 · napis #0B1B3A · ROD #1F6A3C
+Czcionka: Sofia Sans — licencja SIL OFL.

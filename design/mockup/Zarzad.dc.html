@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Zarząd</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Ops+One&amp;family=Sofia+Sans:ital,wght@0,400..800;1,400..800&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #F7F9FC; color: #1A2233; font-family: 'Sofia Sans', 'Segoe UI', system-ui, sans-serif; font-size: 16px; line-height: 1.5">
+  <dc-import name="Header" active="zarzad" hint-size="100%,72px"></dc-import>
+  <main style="flex: 1; width: 100%; max-width: 1240px; margin: 0 auto; padding: 40px 24px 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #2E7D46">Władze stowarzyszenia</span>
+      <h1 style="margin: 0; font-size: 40px; font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; color: #0B1B3A">Zarząd</h1>
+      <p style="margin: 0; max-width: 64ch; font-size: 18px; color: #3C4658">Kadencja [LATA KADENCJI]. W sprawach ogrodu prosimy o kontakt mailowy lub osobisty w czasie dyżurów.</p>
+    </div>
+
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-size: 26px; font-weight: 700; color: #0B1B3A">Zarząd stowarzyszenia</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px">
+        <sc-for list="{{board}}" as="p" hint-placeholder-count="4">
+          <div style="background: #FFFFFF; border: 1px solid #DCE3ED; border-radius: 8px; box-shadow: 0 1px 1px rgb(11 27 58 / .05); padding: 20px; display: flex; align-items: center; gap: 16px">
+            <span style="width: 48px; height: 48px; flex: none; border-radius: 8px; background: #E7EEFA; color: #2455A6; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg></span>
+            <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+              <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A6577">{{p.role}}</span>
+              <span style="font-size: 18px; font-weight: 700; color: #0B1B3A">{{p.name}}</span>
+            </span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-size: 26px; font-weight: 700; color: #0B1B3A">Komisja Rewizyjna</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px">
+        <sc-for list="{{audit}}" as="p" hint-placeholder-count="3">
+          <div style="background: #FFFFFF; border: 1px solid #DCE3ED; border-radius: 8px; box-shadow: 0 1px 1px rgb(11 27 58 / .05); padding: 20px; display: flex; align-items: center; gap: 16px">
+            <span style="width: 48px; height: 48px; flex: none; border-radius: 8px; background: #E4F3E9; color: #1F6A3C; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg></span>
+            <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+              <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A6577">{{p.role}}</span>
+              <span style="font-size: 18px; font-weight: 700; color: #0B1B3A">{{p.name}}</span>
+            </span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="background: #FFFFFF; border: 1px solid #DCE3ED; border-radius: 8px; box-shadow: 0 1px 1px rgb(11 27 58 / .05); padding: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px">
+      <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 6px">
+        <h2 style="margin: 0; font-size: 21px; font-weight: 700; color: #0B1B3A">Sprawa do zarządu?</h2>
+        <p style="margin: 0; color: #3C4658">Napisz na adres biura lub przyjdź na dyżur: [DNI I GODZINY DYŻURÓW].</p>
+      </div>
+      <a href="mailto:biuro@nowewulpinskiewzgorze.org" style="display: inline-flex; align-items: center; height: 46px; padding: 0 20px; border-radius: 5px; background: #2455A6; color: #FFFFFF; font-weight: 600; text-decoration: none">biuro@nowewulpinskiewzgorze.org</a>
+    </section>
+  </main>
+  <dc-import name="Footer" hint-size="100%,300px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1320}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      board: [
+        { role: 'Prezes zarządu', name: '[Imię i nazwisko]' },
+        { role: 'Wiceprezes zarządu', name: '[Imię i nazwisko]' },
+        { role: 'Sekretarz', name: '[Imię i nazwisko]' },
+        { role: 'Skarbnik', name: '[Imię i nazwisko]' },
+      ],
+      audit: [
+        { role: 'Przewodniczący', name: '[Imię i nazwisko]' },
+        { role: 'Członek komisji', name: '[Imię i nazwisko]' },
+        { role: 'Członek komisji', name: '[Imię i nazwisko]' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

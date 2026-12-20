@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img"><title>ROD NWW — znak, jeden kolor</title>
+<defs><clipPath id="d"><circle cx="120" cy="120" r="105"/></clipPath>
+<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240">
+<circle cx="120" cy="120" r="116" fill="none" stroke="#fff" stroke-width="8"/>
+<g clip-path="url(#d)">
+<circle cx="160" cy="92" r="34" fill="#fff"/>
+<path d="M-10 186 C 30 120, 80 96, 120 96 C 165 96, 215 128, 250 186 Z" fill="none" stroke="#000" stroke-width="10"/>
+<path d="M-10 186 C 30 120, 80 96, 120 96 C 165 96, 215 128, 250 186 Z" fill="#fff"/>
+<rect x="0" y="192" width="240" height="60" fill="#fff"/></g>
+</mask></defs>
+<rect width="240" height="240" fill="#0B1B3A" mask="url(#m)"/>
+</svg>

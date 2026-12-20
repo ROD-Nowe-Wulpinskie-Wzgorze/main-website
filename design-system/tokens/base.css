@@ -1,0 +1,15 @@
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font:var(--type-body);color:var(--text-body);background:var(--surface-page);-webkit-font-smoothing:antialiased;text-wrap:pretty}
+h1,h2,h3,h4,h5,h6{margin:0;color:var(--text-strong)}
+h1{font:var(--type-h1)}h2{font:var(--type-h2)}h3{font:var(--type-h3)}h4{font:var(--type-h4)}
+p{margin:0 0 var(--space-4)}
+a{color:var(--text-link);text-decoration:none;border-bottom:1px solid rgb(36 85 166 / .3);transition:var(--transition-control)}
+a:hover{color:var(--text-link-hover);border-bottom-color:currentColor}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+small{font:var(--type-caption);color:var(--text-muted)}
+code,kbd{font:var(--type-mono)}
+hr{border:0;border-top:var(--stroke-hairline) solid var(--border-subtle);margin:var(--space-6) 0}
+::selection{background:var(--navy-200);color:var(--navy-900)}
+table{border-collapse:collapse}
+button,input,select,textarea{font-family:inherit}
+.isad-numeric{font-variant-numeric:tabular-nums}

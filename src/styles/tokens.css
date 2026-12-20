@@ -1,0 +1,81 @@
+/* Self-hosted webfonts (GDPR: no Google Fonts CDN). */
+@font-face {
+  font-family: "Sofia Sans";
+  src: url("/fonts/SofiaSans-VariableFont_wght.ttf") format("truetype-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sofia Sans";
+  src: url("/fonts/SofiaSans-Italic-VariableFont_wght.ttf") format("truetype-variations");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Black Ops One";
+  src: url("/fonts/BlackOpsOne-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Navy */
+  --navy-950:#050D1F;--navy-900:#0B1B3A;--navy-800:#10254E;--navy-700:#163465;--navy-600:#1D4283;--navy-500:#2455A6;--navy-400:#4E7DC9;--navy-300:#8FAEDD;--navy-200:#C4D5F0;--navy-100:#E7EEFA;--navy-50:#F3F7FD;
+  /* Green */
+  --green-900:#0F3A20;--green-800:#175430;--green-700:#1F6A3C;--green-600:#2E7D46;--green-500:#3A9457;--green-400:#63B078;--green-300:#95CDA5;--green-200:#C6E5CF;--green-100:#E4F3E9;
+  /* Clay */
+  --clay-900:#5C2E0E;--clay-800:#7E4318;--clay-700:#A65A26;--clay-600:#C4712F;--clay-500:#D98E4F;--clay-400:#E5A972;--clay-300:#EFC69F;--clay-200:#F7E0C9;--clay-100:#FBEDE0;
+  /* Ink neutrals */
+  --ink-900:#111927;--ink-800:#1A2233;--ink-700:#2A3446;--ink-600:#3C4658;--ink-500:#5A6577;--ink-400:#7C8798;--ink-300:#A9B4C6;--ink-200:#DCE3ED;--ink-100:#EDF1F7;--ink-50:#F7F9FC;--white:#FFFFFF;
+  /* Red */
+  --red-700:#8E1D17;--red-600:#B3261E;--red-500:#D6453C;--red-100:#FCE9E7;
+
+  --text-strong:var(--navy-900);--text-body:var(--ink-800);--text-muted:var(--ink-500);--text-faint:var(--ink-400);
+  --text-on-dark:#EAF0FA;--text-on-dark-muted:#9EB0CE;--text-on-accent:var(--white);
+  --text-link:var(--navy-500);--text-link-hover:var(--navy-700);
+  --surface-page:var(--ink-50);--surface-card:var(--white);--surface-sunken:var(--ink-100);--surface-raised:var(--white);
+  --surface-shell:var(--navy-900);--surface-shell-hover:#16294C;--surface-shell-active:var(--navy-700);
+  --surface-brand:var(--navy-500);--surface-brand-hover:var(--navy-600);--surface-brand-press:var(--navy-700);
+  --surface-brand-soft:var(--navy-100);--surface-green-soft:var(--green-100);--surface-clay-soft:var(--clay-100);
+  --surface-overlay:rgb(11 27 58 / .55);
+  --border-subtle:var(--ink-200);--border-default:var(--ink-300);--border-strong:var(--ink-400);
+  --border-brand:var(--navy-400);--border-on-dark:rgb(255 255 255 / .12);
+  --focus-ring:var(--navy-400);
+
+  --radius-xs:3px;--radius-sm:5px;--radius-md:8px;--radius-lg:12px;--radius-pill:999px;
+  --radius-control:5px;--radius-card:8px;--radius-modal:12px;--radius-chip:999px;
+
+  --stroke-hairline:1px;--stroke-medium:1.5px;--stroke-accent:3px;
+
+  --shadow-xs:0 1px 1px rgb(11 27 58 / .05);
+  --shadow-sm:0 1px 2px rgb(11 27 58 / .06),0 1px 3px rgb(11 27 58 / .05);
+  --shadow-md:0 2px 4px rgb(11 27 58 / .05),0 6px 14px rgb(11 27 58 / .07);
+  --shadow-lg:0 4px 8px rgb(11 27 58 / .06),0 16px 32px rgb(11 27 58 / .10);
+  --shadow-focus:0 0 0 3px rgb(78 125 201 / .35);
+
+  --ease-standard:cubic-bezier(.2,0,.2,1);
+  --dur-fast:140ms;--dur-normal:220ms;
+  --transition-control:background-color var(--dur-fast) var(--ease-standard),border-color var(--dur-fast) var(--ease-standard),color var(--dur-fast) var(--ease-standard),box-shadow var(--dur-fast) var(--ease-standard);
+
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-7:32px;--space-8:40px;--space-9:48px;--space-10:64px;
+  --gutter-page:24px;--content-max:1240px;--prose-max:68ch;
+
+  --font-display:"Black Ops One","Sofia Sans",system-ui,sans-serif;
+  --font-core:"Sofia Sans","Segoe UI",system-ui,sans-serif;
+
+  --size-2xs:12px;--size-xs:13px;--size-sm:14px;--size-md:16px;--size-lg:18px;--size-xl:21px;--size-2xl:26px;--size-3xl:32px;--size-4xl:40px;
+  --leading-tight:1.1;--leading-snug:1.25;--leading-normal:1.5;
+  --tracking-eyebrow:.14em;--tracking-caps:.06em;
+
+  --type-h1:700 var(--size-3xl)/var(--leading-snug) var(--font-core);
+  --type-h2:700 var(--size-2xl)/var(--leading-snug) var(--font-core);
+  --type-h3:600 var(--size-xl)/var(--leading-snug) var(--font-core);
+  --type-h4:600 var(--size-lg)/var(--leading-snug) var(--font-core);
+  --type-body:400 var(--size-md)/var(--leading-normal) var(--font-core);
+  --type-body-sm:400 var(--size-sm)/var(--leading-normal) var(--font-core);
+  --type-eyebrow:700 var(--size-2xs)/1.2 var(--font-core);
+  --type-caption:400 var(--size-2xs)/1.4 var(--font-core);
+}
