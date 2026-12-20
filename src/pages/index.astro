@@ -9,13 +9,13 @@ const posts = (await loadPosts()).slice(0, 3);
 <Base title="Strona główna" description={site.description} active="start" canonicalPath="/">
   <section class="hero">
     <div class="hero__text">
-      <img class="hero__badge" src="/brand/svg/rod-nww-odznaka.svg" alt="" width="96" height="96" />
+      <img class="hero__badge" src="brand/svg/rod-nww-odznaka.svg" alt="" width="96" height="96" />
       <span class="eyebrow">{site.eyebrow}</span>
       <h1>{site.shortName}</h1>
       <p class="lead">{site.description}</p>
       <div class="hero__cta">
-        <a class="btn btn-primary" href="/ogloszenia/">Aktualne ogłoszenia</a>
-        <a class="btn btn-secondary" href="/systemy/">Jak korzystać z panelu ISAD</a>
+        <a class="btn btn-primary" href="ogloszenia/">Aktualne ogłoszenia</a>
+        <a class="btn btn-secondary" href="systemy/">Jak korzystać z panelu ISAD</a>
       </div>
     </div>
     <div class="hero__photo">
@@ -24,17 +24,17 @@ const posts = (await loadPosts()).slice(0, 3);
   </section>
 
   <section aria-label="Na skróty" class="shortcuts">
-    <a class="sc card card--hover" href="/dokumenty/">
+    <a class="sc card card--hover" href="dokumenty/">
       <span class="icon-tile icon-tile--navy"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span>
       <span class="sc__h">Dokumenty</span>
       <span class="sc__p">Regulamin ogrodu i statut stowarzyszenia do przeczytania i pobrania.</span>
     </a>
-    <a class="sc card card--hover" href="/systemy/">
+    <a class="sc card card--hover" href="systemy/">
       <span class="icon-tile icon-tile--green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
       <span class="sc__h">Panel działkowca</span>
       <span class="sc__p">Konto działkowca w systemie ISAD i instrukcja logowania.</span>
     </a>
-    <a class="sc card card--hover" href="/kontakt/">
+    <a class="sc card card--hover" href="kontakt/">
       <span class="icon-tile icon-tile--clay"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
       <span class="sc__h">Kontakt z zarządem</span>
       <span class="sc__p">E-mail, dyżury zarządu i dojazd do ogrodu.</span>
@@ -45,7 +45,7 @@ const posts = (await loadPosts()).slice(0, 3);
     <div class="latest__main">
       <div class="latest__head">
         <h2>Najnowsze ogłoszenia</h2>
-        <a class="latest__all" href="/ogloszenia/">Wszystkie ogłoszenia →</a>
+        <a class="latest__all" href="ogloszenia/">Wszystkie ogłoszenia →</a>
       </div>
       {posts.map((p) => (
         <PostCard date={p.dateLabel} lead={p.lead} body={p.body} permalink={p.permalink} compactExcerpt />

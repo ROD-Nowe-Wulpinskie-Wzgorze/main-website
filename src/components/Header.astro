@@ -5,17 +5,17 @@ export interface Props {
 const { active } = Astro.props;
 
 const items = [
-  { id: "ogloszenia", label: "Ogłoszenia", href: "/ogloszenia/" },
-  { id: "dokumenty",  label: "Dokumenty",  href: "/dokumenty/"  },
-  { id: "zarzad",     label: "Zarząd",     href: "/zarzad/"     },
-  { id: "kontakt",    label: "Kontakt",    href: "/kontakt/"    },
-  { id: "systemy",    label: "Systemy",    href: "/systemy/"    },
+  { id: "ogloszenia", label: "Ogłoszenia", href: "ogloszenia/" },
+  { id: "dokumenty",  label: "Dokumenty",  href: "dokumenty/"  },
+  { id: "zarzad",     label: "Zarząd",     href: "zarzad/"     },
+  { id: "kontakt",    label: "Kontakt",    href: "kontakt/"    },
+  { id: "systemy",    label: "Systemy",    href: "systemy/"    },
 ];
 ---
 <header class="hdr">
   <div class="hdr__inner">
-    <a href="/" class="hdr__brand" aria-label="Strona główna ROD Nowe Wulpińskie Wzgórze">
-      <img src="/brand/svg/rod-nww-znak.svg" alt="" width="40" height="40" />
+    <a href="./" class="hdr__brand" aria-label="Strona główna ROD Nowe Wulpińskie Wzgórze">
+      <img src="brand/svg/rod-nww-znak.svg" alt="" width="40" height="40" />
       <span class="hdr__brand-text">
         <span class="hdr__eyebrow">Stowarzyszenie ROD</span>
         <span class="hdr__name">Nowe Wulpińskie Wzgórze</span>

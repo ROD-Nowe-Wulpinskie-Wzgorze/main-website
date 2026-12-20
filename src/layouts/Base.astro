@@ -29,15 +29,16 @@ const canonical = canonicalPath ? `${site}${canonicalPath}` : `${site}${Astro.ur
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <base href={import.meta.env.BASE_URL} />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0B1B3A" />
     <link rel="canonical" href={canonical} />
 
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="ROD Nowe Wulpińskie Wzgórze" />
@@ -45,10 +46,10 @@ const canonical = canonicalPath ? `${site}${canonicalPath}` : `${site}${Astro.ur
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="pl_PL" />
-    <meta property="og:image" content={`${site}/brand/png/rod-nww-poziome-2400.png`} />
+    <meta property="og:image" content={`${site}${import.meta.env.BASE_URL}brand/png/rod-nww-poziome-2400.png`} />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="preload" href="/fonts/SofiaSans-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="fonts/SofiaSans-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin />
   </head>
   <body>
     <div class="site">
