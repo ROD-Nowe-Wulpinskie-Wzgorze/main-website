@@ -31,7 +31,17 @@ const PAGE_ID = process.env.FB_PAGE_ID;
 const PUBLIC_FALLBACK_URL = "https://nowewulpinskiewzgorze.org/data/posts.json";
 const FAIL_ON_FALLBACK = process.env.FAIL_ON_FALLBACK === "1";
 
-const FIELDS = ["id", "message", "created_time", "permalink_url", "full_picture"].join(",");
+// `attachments{media,subattachments,type}` gives the uncropped image URL
+// (`media.image.src`) and, for multi-photo posts, each sub-image. Those are
+// larger than the thumbnail that `full_picture` returns.
+const FIELDS = [
+  "id",
+  "message",
+  "created_time",
+  "permalink_url",
+  "full_picture",
+  "attachments{media,subattachments,type}",
+].join(",");
 const LIMIT = 50;
 
 async function fetchJson(url, init) {
@@ -67,23 +77,53 @@ async function loadSample() {
   return JSON.parse(buf);
 }
 
+// Collect every image attached to a post: the parent attachment and any
+// subattachments (multi-photo posts). Falls back to `full_picture` when the
+// attachments edge gave us nothing.
+function collectImageSources(post) {
+  const urls = [];
+  const atts = post.attachments?.data ?? [];
+  for (const a of atts) {
+    const src = a?.media?.image?.src;
+    if (src) urls.push(src);
+    const subs = a?.subattachments?.data ?? [];
+    for (const s of subs) {
+      const ssrc = s?.media?.image?.src;
+      if (ssrc) urls.push(ssrc);
+    }
+  }
+  if (urls.length === 0 && post.full_picture) urls.push(post.full_picture);
+  // Deduplicate while preserving order.
+  return [...new Set(urls)];
+}
+
 async function downloadImages(posts) {
   const outDir = path.join(ROOT, "public", "data", "posts");
   await fs.mkdir(outDir, { recursive: true });
   for (const p of posts) {
-    if (!p.full_picture) continue;
+    const sources = collectImageSources(p);
     const idSafe = String(p.id || p.created_time).replace(/[^a-zA-Z0-9_.-]/g, "_");
-    const dest = path.join(outDir, `${idSafe}.jpg`);
-    try {
-      const r = await fetch(p.full_picture);
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      const buf = Buffer.from(await r.arrayBuffer());
-      await fs.writeFile(dest, buf);
-      p.local_picture = `/data/posts/${idSafe}.jpg`;
-      delete p.full_picture;
-    } catch (e) {
-      console.warn(`[fetch-posts] image skipped for ${idSafe}: ${e.message}`);
+    const local = [];
+    for (let i = 0; i < sources.length; i++) {
+      const name = sources.length === 1 ? `${idSafe}.jpg` : `${idSafe}_${i + 1}.jpg`;
+      const dest = path.join(outDir, name);
+      try {
+        const r = await fetch(sources[i]);
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        const buf = Buffer.from(await r.arrayBuffer());
+        await fs.writeFile(dest, buf);
+        // Relative path — resolved against <base href> in the HTML head.
+        local.push(`data/posts/${name}`);
+      } catch (e) {
+        console.warn(`[fetch-posts] image skipped for ${name}: ${e.message}`);
+      }
     }
+    if (local.length) {
+      p.local_pictures = local;
+      p.local_picture = local[0]; // kept for backwards compatibility
+    }
+    delete p.full_picture;
+    delete p.attachments;
   }
 }
 

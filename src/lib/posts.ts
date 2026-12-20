@@ -4,6 +4,7 @@ type RawPost = {
   permalink_url?: string;
   full_picture?: string;
   local_picture?: string;
+  local_pictures?: string[];
   id?: string;
 };
 
@@ -15,7 +16,7 @@ export type Post = {
   body: string;
   message: string;
   permalink: string;
-  picture?: string;
+  pictures: string[];
 };
 
 function formatDate(d: Date): string {
@@ -25,12 +26,22 @@ function formatDate(d: Date): string {
 }
 
 export function normalisePost(raw: RawPost, i: number): Post | null {
+  const hasImages = (raw.local_pictures?.length ?? 0) > 0 || !!raw.local_picture || !!raw.full_picture;
   const message = (raw.message ?? "").trim();
-  if (!message) return null;
+  // Keep image-only posts so their graphic still reaches readers.
+  if (!message && !hasImages) return null;
   const lines = message.split(/\r?\n/);
-  const lead = lines[0].trim();
+  const lead = (lines[0] ?? "").trim() || "Wpis z Facebooka";
   const body = lines.slice(1).join("\n").trim();
   const date = new Date(raw.created_time);
+  const pictures =
+    raw.local_pictures && raw.local_pictures.length > 0
+      ? raw.local_pictures
+      : raw.local_picture
+        ? [raw.local_picture]
+        : raw.full_picture
+          ? [raw.full_picture]
+          : [];
   return {
     id: raw.id ?? `post-${i}-${raw.created_time}`,
     date,
@@ -39,7 +50,7 @@ export function normalisePost(raw: RawPost, i: number): Post | null {
     body: body || message,
     message,
     permalink: raw.permalink_url ?? "https://www.facebook.com/profile.php?id=61567495885747",
-    picture: raw.local_picture ?? raw.full_picture,
+    pictures,
   };
 }
 

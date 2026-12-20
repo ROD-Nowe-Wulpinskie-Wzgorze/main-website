@@ -4,14 +4,28 @@ export interface Props {
   lead: string;
   body: string;
   permalink: string;
+  pictures?: string[];
   showBody?: boolean;
   compactExcerpt?: boolean;
 }
-const { date, lead, body, permalink, showBody = true, compactExcerpt = false } = Astro.props;
+const {
+  date,
+  lead,
+  body,
+  permalink,
+  pictures = [],
+  showBody = true,
+  compactExcerpt = false,
+} = Astro.props;
 
 const excerpt = compactExcerpt
   ? body.split("\n").find((l) => l.trim().length > 0)?.slice(0, 220) ?? ""
   : body;
+
+// On compact (home-page) cards the body is a short excerpt; a single hero
+// image reads better. Full cards show every attached image in a gallery so
+// posts where the message is baked into the graphic stay legible.
+const imgs = compactExcerpt ? pictures.slice(0, 1) : pictures;
 ---
 <article class="post card">
   <div class="post__meta">
@@ -19,7 +33,21 @@ const excerpt = compactExcerpt
     <span class="badge">Facebook</span>
   </div>
   <h3 class="post__lead">{lead}</h3>
-  {showBody && <p class="post__body">{excerpt}</p>}
+  {showBody && body && <p class="post__body">{excerpt}</p>}
+  {imgs.length > 0 && (
+    <div class={`post__media post__media--${Math.min(imgs.length, 4)}`}>
+      {imgs.map((src, i) => (
+        <a
+          class="post__fig"
+          href={permalink}
+          rel="external"
+          aria-label={`Zobacz zdjęcie ${i + 1} na Facebooku`}
+        >
+          <img src={src} alt={lead} loading="lazy" decoding="async" />
+        </a>
+      ))}
+    </div>
+  )}
   <a class="post__link" href={permalink} rel="external">Zobacz wpis na Facebooku
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
   </a>
@@ -42,5 +70,39 @@ const excerpt = compactExcerpt
     display: inline-flex; align-items: center; gap: 6px;
     font-size: 15px; font-weight: 600;
     color: var(--navy-500);
+  }
+
+  .post__media {
+    display: grid; gap: 8px;
+    margin-top: 2px;
+  }
+  .post__media--1 { grid-template-columns: 1fr; }
+  .post__media--2 { grid-template-columns: repeat(2, 1fr); }
+  .post__media--3,
+  .post__media--4 { grid-template-columns: repeat(2, 1fr); }
+
+  .post__fig {
+    display: block;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--ink-100);
+    border: 1px solid var(--border-subtle);
+  }
+  .post__fig img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    /* Full posts: show the whole graphic (no crop) — when the message is
+       baked into the image, nothing is clipped. */
+    object-fit: contain;
+    background: var(--white);
+    max-height: 640px;
+  }
+  .post__media--2 .post__fig img,
+  .post__media--3 .post__fig img,
+  .post__media--4 .post__fig img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    max-height: none;
   }
 </style>

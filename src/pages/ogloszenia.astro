@@ -18,14 +18,14 @@ const rest = posts.slice(10);
   <div class="layout">
     <div class="feed">
       {firstPage.map((p) => (
-        <PostCard date={p.dateLabel} lead={p.lead} body={p.body} permalink={p.permalink} />
+        <PostCard date={p.dateLabel} lead={p.lead} body={p.body} permalink={p.permalink} pictures={p.pictures} />
       ))}
       {rest.length > 0 && (
         <details class="older">
           <summary class="btn btn-secondary">Starsze ogłoszenia</summary>
           <div class="older__list">
             {rest.map((p) => (
-              <PostCard date={p.dateLabel} lead={p.lead} body={p.body} permalink={p.permalink} />
+              <PostCard date={p.dateLabel} lead={p.lead} body={p.body} permalink={p.permalink} pictures={p.pictures} />
             ))}
           </div>
         </details>

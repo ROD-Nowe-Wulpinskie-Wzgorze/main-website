@@ -48,7 +48,7 @@ const posts = (await loadPosts()).slice(0, 3);
         <a class="latest__all" href="ogloszenia/">Wszystkie ogłoszenia →</a>
       </div>
       {posts.map((p) => (
-        <PostCard date={p.dateLabel} lead={p.lead} body={p.body} permalink={p.permalink} compactExcerpt />
+        <PostCard date={p.dateLabel} lead={p.lead} body={p.body} permalink={p.permalink} pictures={p.pictures} compactExcerpt />
       ))}
     </div>
     <aside class="latest__side">
