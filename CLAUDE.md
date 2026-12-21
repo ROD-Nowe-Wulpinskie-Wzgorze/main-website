@@ -37,7 +37,7 @@ faithfully, but use design-system tokens (CSS custom properties), not hard-coded
 | `/ogloszenia/` | `Ogloszenia.dc.html` | All fetched posts (paginate at 10: "Starsze ogłoszenia"), sidebar: follow-on-Facebook + archive link |
 | `/dokumenty/` | `Dokumenty.dc.html` | List + preview pane (see Documents) |
 | `/zarzad/` | `Zarzad.dc.html` | From `content/board.json` |
-| `/kontakt/` | `Kontakt.dc.html` | From `content/site.json`; map = link-out button ("Wyznacz trasę"), no embedded map |
+| `/kontakt/` | `Kontakt.dc.html` | From `content/site.json`; Google Maps embed loaded on click only ("Pokaż mapę", `site.json.mapsEmbedUrl`), plus "Otwórz w Mapach Google" and "Wyznacz trasę" link-outs |
 | `/systemy/` | `Systemy.dc.html` | ISAD panel card + login steps from `site.json.panel` + screenshot slot |
 | `404` | — | Simple Polish 404 in the same layout |
 

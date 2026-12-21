@@ -84,6 +84,8 @@ a:hover { color: var(--text-link-hover); }
 .card--hover:hover { box-shadow: var(--shadow-md); border-color: var(--ink-300); }
 
 /* Buttons */
+[hidden] { display: none !important; }
+
 .btn {
   display: inline-flex;
   align-items: center;

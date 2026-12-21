@@ -58,20 +58,41 @@ const directionsUrl =
     </div>
 
     <div class="map card">
-      <a class="map__view" href={mapsUrl} rel="external">
+      <div class="map__view" data-map-host>
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg>
-        <span class="map__title">Zobacz ogród w Mapach Google</span>
-        <span class="map__hint">
-          Otwiera się w serwisie Google
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+        <span class="map__title">Mapa dojazdu do ogrodu</span>
+        <span class="map__hint">Mapa wczytuje się z Google Maps, który może zapisać pliki cookie.</span>
+        <span class="map__actions">
+          <button type="button" class="btn btn-primary" data-map-show data-src={site.mapsEmbedUrl} hidden>Pokaż mapę</button>
+          <a class="btn btn-secondary" href={mapsUrl} rel="external">Otwórz w Mapach Google</a>
         </span>
-      </a>
+      </div>
       <div class="map__foot">
         <span>{site.directions}</span>
         <a class="btn btn-sm btn-primary" href={directionsUrl} rel="external">Wyznacz trasę</a>
       </div>
     </div>
   </div>
+
+  <script>
+    // Progressive enhancement: the Google Maps iframe loads only on request
+    // (Google sets cookies inside it). Without JS the button stays hidden and
+    // the "Otwórz w Mapach Google" link remains.
+    const btn = document.querySelector<HTMLButtonElement>("[data-map-show]");
+    const host = document.querySelector<HTMLElement>("[data-map-host]");
+    if (btn && host) {
+      btn.hidden = false;
+      btn.addEventListener("click", () => {
+        const frame = document.createElement("iframe");
+        frame.src = btn.dataset.src!;
+        frame.title = "Mapa dojazdu do ogrodu w Google Maps";
+        frame.className = "map__frame";
+        frame.setAttribute("allowfullscreen", "");
+        host.replaceWith(frame);
+        frame.focus();
+      });
+    }
+  </script>
 </Base>
 
 <style>
@@ -112,15 +133,21 @@ const directionsUrl =
     display: flex; flex-direction: column;
     align-items: center; justify-content: center;
     gap: 10px; padding: 24px; text-align: center;
-    color: var(--navy-500); text-decoration: none;
-    transition: background-color .15s ease;
+    color: var(--ink-500);
   }
-  .map__view:hover { background: var(--ink-200); }
-  .map__view:hover .map__title { text-decoration: underline; }
-  .map__title { font-size: var(--size-lg); font-weight: 700; }
+  .map__title { font-size: var(--size-lg); font-weight: 700; color: var(--navy-900); }
   .map__hint {
-    display: inline-flex; align-items: center; gap: 6px;
+    display: block;
+    max-width: 36ch;
     font-size: var(--size-sm); color: var(--ink-600);
+  }
+  .map__actions {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 10px; margin-top: 6px;
+  }
+  .map :global(.map__frame) {
+    flex: 1; display: block; width: 100%;
+    min-height: 360px; border: 0;
   }
   .map__foot {
     padding: 14px 20px; border-top: 1px solid var(--border-subtle);
