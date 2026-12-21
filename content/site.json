@@ -11,7 +11,8 @@
     "note": "nad Jeziorem Wulpińskim"
   },
   "directions": "[WSKAZÓWKI DOJAZDU]",
-  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Majdy+225",
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=ROD+Nowe+Wulpi%C5%84skie+Wzg%C3%B3rze%2C+Majdy+225%2C+11-034+Stawiguda",
+  "mapsDirectionsUrl": "",
   "dutyHours": "aktualnie brak zaplanowanych dyżurów",
   "dutyPlace": "Świetlica ogrodowa",
   "bankAccount": "87 1020 3541 0000 5702 0250 9602",
