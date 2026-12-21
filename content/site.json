@@ -6,14 +6,14 @@
   "email": "biuro@nowewulpinskiewzgorze.org",
   "address": {
     "street": "Majdy 225",
-    "postcode": "[KOD POCZTOWY]",
+    "postcode": "11-034 Stawiguda",
     "place": "Majdy",
     "note": "nad Jeziorem Wulpińskim"
   },
   "directions": "[WSKAZÓWKI DOJAZDU]",
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Majdy+225",
-  "dutyHours": "[DNI I GODZINY DYŻURÓW]",
-  "dutyPlace": "[MIEJSCE DYŻURU]",
+  "dutyHours": "aktualnie brak zaplanowanych dyżurów",
+  "dutyPlace": "Świetlica ogrodowa",
   "bankAccount": "87 1020 3541 0000 5702 0250 9602",
   "transferTitle": "Numer działki oraz nazwy i kwoty wnoszonych opłat.",
   "facebook": {
@@ -44,5 +44,5 @@
     ]
   },
   "archiveUrl": "https://nowewulpinskiewzgorze.blogspot.com",
-  "termOfOffice": "[LATA KADENCJI]"
+  "termOfOffice": "2023-2027"
 }
