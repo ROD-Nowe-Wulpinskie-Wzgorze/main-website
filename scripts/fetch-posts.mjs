@@ -7,10 +7,14 @@
  * Fallback chain (ordered):
  *   1. Fresh Graph API fetch        — needs FB_PAGE_TOKEN and FB_PAGE_ID
  *   2. Last published posts.json    — https://nowewulpinskiewzgorze.org/data/posts.json
- *   3. content/posts.sample.json    — local-dev only, logged loudly, exit 0 locally but
- *                                     the CI step sets FAIL_ON_FALLBACK=1 and exits 1
- *                                     AFTER the files are written, so the build still
- *                                     proceeds with the fallback and GitHub emails us.
+ *      (the images it references are re-downloaded from the live site too)
+ *   3. content/posts.sample.json    — local dev ONLY. With FAIL_ON_FALLBACK=1 (CI) this
+ *                                     step is never taken: the script writes nothing,
+ *                                     reports source=none and exits 1, and the workflow
+ *                                     skips the deploy so the live site keeps its posts.
+ *
+ * In CI (FAIL_ON_FALLBACK=1) any fallback exits 1 so GitHub emails the maintainers.
+ * The source used (graph | public-json | sample | none) goes to $GITHUB_OUTPUT.
  *
  * Images: if a post has `full_picture`, we download it at build time into
  *   public/data/posts/<post-id>.jpg and rewrite the reference to `local_picture`
@@ -28,7 +32,12 @@ const ROOT = path.resolve(__dirname, "..");
 const GRAPH_VERSION = "v21.0";
 const TOKEN = process.env.FB_PAGE_TOKEN;
 const PAGE_ID = process.env.FB_PAGE_ID;
-const PUBLIC_FALLBACK_URL = "https://nowewulpinskiewzgorze.org/data/posts.json";
+// Tried in order. The github.io URL keeps working while the custom domain has
+// no TLS certificate yet (it redirects to the custom domain over plain HTTP).
+const PUBLIC_FALLBACK_URLS = [
+  "https://nowewulpinskiewzgorze.org/data/posts.json",
+  "https://rod-nowe-wulpinskie-wzgorze.github.io/main-website/data/posts.json",
+];
 const FAIL_ON_FALLBACK = process.env.FAIL_ON_FALLBACK === "1";
 
 // `attachments{media,subattachments,type}` gives the uncropped image URL
@@ -66,10 +75,60 @@ async function fetchFromGraph() {
   return j.data;
 }
 
+// Returns { posts, base } where base is the URL the JSON was actually served from
+// (after redirects), used to resolve the relative image paths in it.
 async function fetchPublicFallback() {
-  const j = await fetchJson(PUBLIC_FALLBACK_URL);
-  if (!Array.isArray(j)) throw new Error("Public fallback is not an array");
-  return j;
+  const errors = [];
+  for (const url of PUBLIC_FALLBACK_URLS) {
+    try {
+      const r = await fetch(url);
+      if (!r.ok) throw new Error(`HTTP ${r.status} ${r.statusText}`);
+      const j = await r.json();
+      if (!Array.isArray(j) || j.length === 0) throw new Error("not a non-empty array");
+      // Real Graph posts always carry an id; sample posts never do. Refuse to
+      // propagate sample data that may have been published by mistake.
+      if (j.some((p) => !p.id)) throw new Error("contains sample posts (no id)");
+      return { posts: j, base: new URL("..", r.url) };
+    } catch (e) {
+      errors.push(`${url}: ${e.cause?.message ?? e.message}`);
+    }
+  }
+  throw new Error(errors.join("; "));
+}
+
+// The public JSON references images by relative path (data/posts/<name>.jpg).
+// A fresh build does not have them, so download them again from the live site.
+async function restorePublicImages(posts, base) {
+  const outDir = path.join(ROOT, "public", "data", "posts");
+  await fs.mkdir(outDir, { recursive: true });
+  for (const p of posts) {
+    const kept = [];
+    for (const rel of p.local_pictures ?? (p.local_picture ? [p.local_picture] : [])) {
+      const name = path.basename(rel);
+      if (!/^[a-zA-Z0-9_.-]+$/.test(name)) continue;
+      try {
+        const r = await fetch(new URL(`data/posts/${name}`, base));
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        await fs.writeFile(path.join(outDir, name), Buffer.from(await r.arrayBuffer()));
+        kept.push(`data/posts/${name}`);
+      } catch (e) {
+        console.warn(`[fetch-posts] image skipped for ${name}: ${e.message}`);
+      }
+    }
+    if (kept.length) {
+      p.local_pictures = kept;
+      p.local_picture = kept[0];
+    } else {
+      delete p.local_pictures;
+      delete p.local_picture;
+    }
+  }
+}
+
+async function setOutput(name, value) {
+  if (process.env.GITHUB_OUTPUT) {
+    await fs.appendFile(process.env.GITHUB_OUTPUT, `${name}=${value}\n`);
+  }
 }
 
 async function loadSample() {
@@ -151,11 +210,20 @@ async function main() {
     fellBack = true;
     console.warn(`[fetch-posts] Graph fetch failed: ${e.message}`);
     try {
-      posts = await fetchPublicFallback();
+      const fb = await fetchPublicFallback();
+      posts = fb.posts;
+      await restorePublicImages(posts, fb.base);
       source = "public-json";
-      console.warn("[fetch-posts] using last published public posts.json");
+      console.warn(`[fetch-posts] using last published posts.json from ${fb.base}`);
     } catch (e2) {
       console.warn(`[fetch-posts] public fallback failed: ${e2.message}`);
+      if (FAIL_ON_FALLBACK) {
+        // Never deploy sample posts to production. Write nothing; the workflow
+        // skips the build and deploy so the live site stays as it is.
+        await setOutput("source", "none");
+        console.error("[fetch-posts] no real posts available, refusing to use sample data in CI. Deploy will be skipped.");
+        process.exit(1);
+      }
       posts = await loadSample();
       source = "sample";
       console.warn("[fetch-posts] using content/posts.sample.json (dev only)");
@@ -164,6 +232,7 @@ async function main() {
 
   await writeOutputs(posts);
   console.log(`[fetch-posts] source=${source}`);
+  await setOutput("source", source);
 
   if (FAIL_ON_FALLBACK && fellBack) {
     console.error("[fetch-posts] FAIL_ON_FALLBACK: build artifacts written, now failing job so GitHub notifies the maintainers.");

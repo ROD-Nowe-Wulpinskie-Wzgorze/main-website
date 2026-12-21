@@ -17,8 +17,10 @@ npm run build:offline # skips the fetch, uses whatever src/data/posts.json holds
 
 Without `FB_PAGE_TOKEN` set locally, the fetch script falls back to the public
 JSON on the live site, and then to `content/posts.sample.json`. This is only for
-local dev — in CI the fallback deploys but **also fails the job** so GitHub
-emails the maintainers (see the workflow).
+local dev. In CI the sample is never used: if the Graph fetch fails, the
+build reuses the last published posts (and their images) and **fails the job**
+so GitHub emails the maintainers. If no real posts are available at all, the
+deploy is skipped and the live site stays as it was.
 
 ## Editing content
 
