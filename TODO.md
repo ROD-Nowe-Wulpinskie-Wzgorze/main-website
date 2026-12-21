@@ -6,7 +6,6 @@ Ship with placeholders; fill these in after launch by editing `content/*.json`.
 - [ ] Board roles and names, term of office (`board.json`, `site.json.termOfOffice`). The role structure is a guess: confirm it.
 - [ ] Duty hours and place (`site.json.dutyHours`, `dutyPlace`)
 - [ ] Postcode and directions (`site.json.address.postcode`, `directions`)
-- [ ] Google Maps link to the garden: paste the place's "Udostępnij" link into `site.json.mapsUrl` (and optionally a route link into `mapsDirectionsUrl`)
 - [ ] ISAD panel: what members can do, sign-in steps, a screenshot (`site.json.panel`)
 - [ ] Drive links and "updated" dates for Regulamin and Statut (`documents.json`)
 - [x] Garden photo for the home page (gate photo, 1600 px wide, `public/images/ogrod.jpg`)
