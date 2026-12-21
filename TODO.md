@@ -8,7 +8,7 @@ Ship with placeholders; fill these in after launch by editing `content/*.json`.
 - [ ] Postcode and directions (`site.json.address.postcode`, `directions`)
 - [ ] ISAD panel: what members can do, sign-in steps, a screenshot (`site.json.panel`)
 - [ ] Drive links and "updated" dates for Regulamin and Statut (`documents.json`)
-- [x] Garden photo for the home page (gate photo, 1200 px wide; swap `public/images/ogrod.jpg` for a larger one if available)
+- [x] Garden photo for the home page (gate photo, 1600 px wide, `public/images/ogrod.jpg`)
 - [ ] Confirm the bank account number stays public
 
 ## Decisions still open
