@@ -12,7 +12,7 @@ const items = [
   { id: "systemy",    label: "Systemy",    href: "systemy/"    },
 ];
 ---
-<header class="hdr">
+<header class="hdr" data-hdr>
   <div class="hdr__inner">
     <a href="./" class="hdr__brand" aria-label="Strona główna ROD Nowe Wulpińskie Wzgórze">
       <img src="brand/svg/rod-nww-znak.svg" alt="" width="40" height="40" />
@@ -22,27 +22,59 @@ const items = [
       </span>
     </a>
 
-    <details class="hdr__nav" id="nav">
-      <summary class="hdr__toggle" aria-label="Menu">
-        <svg class="hdr__ico-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
-        <svg class="hdr__ico-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-      </summary>
-      <nav aria-label="Główna nawigacja" class="hdr__links">
-        {items.map((it) => (
-          <a
-            href={it.href}
-            class={`hdr__link ${active === it.id ? "is-active" : ""}`}
-            aria-current={active === it.id ? "page" : undefined}
-          >{it.label}</a>
-        ))}
-        <a class="hdr__panel" href="https://panel.nowewulpinskiewzgorze.org">
-          Panel ISAD
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-        </a>
-      </nav>
-    </details>
+    <button
+      type="button"
+      class="hdr__toggle"
+      aria-label="Menu"
+      aria-controls="site-nav"
+      aria-expanded="false"
+      data-hdr-toggle
+      hidden
+    >
+      <svg class="hdr__ico-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+      <svg class="hdr__ico-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+
+    <nav aria-label="Główna nawigacja" class="hdr__links" id="site-nav">
+      {items.map((it) => (
+        <a
+          href={it.href}
+          class={`hdr__link ${active === it.id ? "is-active" : ""}`}
+          aria-current={active === it.id ? "page" : undefined}
+        >{it.label}</a>
+      ))}
+      <a class="hdr__panel" href="https://panel.nowewulpinskiewzgorze.org">
+        Panel ISAD
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+      </a>
+    </nav>
   </div>
 </header>
+
+<script>
+  // Progressive enhancement: unhide the toggle, wire it up, close on Escape
+  // and on resize past the desktop breakpoint. Without JS the nav is simply
+  // always visible — acceptable for a short link list.
+  const hdr = document.querySelector<HTMLElement>("[data-hdr]");
+  const btn = hdr?.querySelector<HTMLButtonElement>("[data-hdr-toggle]");
+  if (hdr && btn) {
+    btn.hidden = false;
+    const setOpen = (open: boolean) => {
+      hdr.dataset.open = open ? "1" : "0";
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+    setOpen(false);
+    btn.addEventListener("click", () => setOpen(hdr.dataset.open !== "1"));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && hdr.dataset.open === "1") {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+    const mq = window.matchMedia("(min-width: 900px)");
+    mq.addEventListener("change", (e) => { if (e.matches) setOpen(false); });
+  }
+</script>
 
 <style>
   .hdr {
@@ -82,21 +114,20 @@ const items = [
     letter-spacing: -0.01em; white-space: nowrap;
   }
 
-  /* Native disclosure nav — JS-free */
-  .hdr__nav { margin-left: auto; }
-  .hdr__nav summary { list-style: none; cursor: pointer; }
-  .hdr__nav summary::-webkit-details-marker { display: none; }
   .hdr__toggle {
+    margin-left: auto;
     width: 44px; height: 44px;
     display: inline-flex; align-items: center; justify-content: center;
     background: transparent;
     border: 1px solid rgb(255 255 255 / .18);
     border-radius: var(--radius-control);
     color: var(--white);
+    cursor: pointer;
   }
+  .hdr__toggle[hidden] { display: none; }
   .hdr__ico-close { display: none; }
-  .hdr__nav[open] .hdr__ico-open { display: none; }
-  .hdr__nav[open] .hdr__ico-close { display: block; }
+  .hdr[data-open="1"] .hdr__ico-open { display: none; }
+  .hdr[data-open="1"] .hdr__ico-close { display: block; }
 
   .hdr__links {
     flex-basis: 100%;
@@ -106,6 +137,10 @@ const items = [
     border-top: 1px solid rgb(255 255 255 / .12);
     margin-top: 8px;
   }
+  /* When JS is loaded, the toggle controls the nav; hide it when closed. */
+  .hdr[data-open="0"] .hdr__links { display: none; }
+  .hdr[data-open="1"] .hdr__links { display: flex; }
+
   .hdr__link {
     display: flex; align-items: center;
     min-height: 48px; padding: 0 12px;
@@ -130,9 +165,12 @@ const items = [
   .hdr__panel:hover { background: var(--green-700); color: var(--white); }
 
   @media (min-width: 900px) {
-    .hdr__nav summary { display: none; }
-    .hdr__nav, .hdr__nav[open] { margin-left: auto; }
+    .hdr__toggle { display: none !important; }
+    /* Desktop always shows the full menu, regardless of the open state. */
+    .hdr[data-open="0"] .hdr__links,
+    .hdr[data-open="1"] .hdr__links,
     .hdr__links {
+      display: flex;
       flex-basis: auto;
       flex-direction: row;
       align-items: center;
@@ -140,6 +178,7 @@ const items = [
       gap: 2px;
       border-top: 0;
       margin-top: 0;
+      margin-left: auto;
     }
     .hdr__link {
       min-height: auto;
