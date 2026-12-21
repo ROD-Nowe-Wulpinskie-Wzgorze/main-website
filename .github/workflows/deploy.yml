@@ -23,6 +23,8 @@ jobs:
   build:
     name: Build
     runs-on: ubuntu-latest
+    outputs:
+      uploaded: ${{ steps.uploaded.outputs.uploaded }}
     steps:
       - uses: actions/checkout@v4
 
@@ -39,13 +41,16 @@ jobs:
         env:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
-          # Writes the fallback output, then fails the job so GitHub emails us.
+          # On fallback: writes the last published posts, then fails the job so
+          # GitHub emails us. If no real posts exist at all it reports
+          # source=none and the build + deploy are skipped (site stays as is).
           FAIL_ON_FALLBACK: '1'
         id: fetch
         continue-on-error: true
         run: node scripts/fetch-posts.mjs
 
       - name: Build Astro
+        if: steps.fetch.outputs.source != 'none'
         env:
           # Serve under /main-website/ until DNS points at GitHub Pages.
           # Set to '0' once the custom domain is active.
@@ -53,22 +58,32 @@ jobs:
         run: npx astro build
 
       - name: Upload Pages artifact
+        if: steps.fetch.outputs.source != 'none'
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
+      - name: Record successful upload
+        id: uploaded
+        if: steps.fetch.outputs.source != 'none'
+        run: echo "uploaded=true" >> "$GITHUB_OUTPUT"
+
       - name: Mark job failed if the Graph fetch fell back
         if: steps.fetch.outcome == 'failure'
         run: |
-          echo "::error title=Facebook fetch failed::The deploy continued with the fallback posts. Replace FB_PAGE_TOKEN."
+          if [ "${{ steps.fetch.outputs.source }}" = "none" ]; then
+            echo "::error title=Facebook fetch failed::No real posts available, deploy skipped. Replace FB_PAGE_TOKEN."
+          else
+            echo "::error title=Facebook fetch failed::The deploy continued with the last published posts. Replace FB_PAGE_TOKEN."
+          fi
           exit 1
 
   deploy:
     name: Deploy to GitHub Pages
     needs: build
-    # Deploy even if the build job ended "failed" because of the fallback — the
-    # Pages artifact uploaded in the build step is what gets published.
-    if: always() && needs.build.result != 'cancelled'
+    # Deploy even if the build job ended "failed" because of the fallback, as
+    # long as the Pages artifact was uploaded. Skipped when no real posts exist.
+    if: always() && needs.build.outputs.uploaded == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
