@@ -15,6 +15,22 @@
     {
       "role": "Skarbnik",
       "name": "[Imię i nazwisko]"
+    },
+    {
+      "role": "Członek zarządu",
+      "name": "[Imię i nazwisko]"
+    },
+    {
+      "role": "Członek zarządu",
+      "name": "[Imię i nazwisko]"
+    },
+    {
+      "role": "Członek zarządu",
+      "name": "[Imię i nazwisko]"
+    },
+    {
+      "role": "Członek zarządu",
+      "name": "[Imię i nazwisko]"
     }
   ],
   "komisjaRewizyjna": [

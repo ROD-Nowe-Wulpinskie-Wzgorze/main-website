@@ -40,12 +40,13 @@ export function toDoc(raw: RawDoc, i: number): Doc {
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "") || `doc-${i}`;
-  const placeholder = !id || !raw.updated || raw.updated.includes("[");
+  const placeholder = !id;
+  const hasDate = !!raw.updated && !raw.updated.includes("[");
   return {
     id: slug,
     title: raw.title,
     updated: raw.updated,
-    updatedLabel: placeholder ? "Wkrótce" : raw.updated,
+    updatedLabel: placeholder ? "Wkrótce" : hasDate ? raw.updated : "",
     placeholder,
     driveUrl: raw.driveUrl,
     preview: id ? `https://drive.google.com/file/d/${id}/preview` : undefined,

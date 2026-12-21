@@ -26,7 +26,7 @@ const first = docs.find((d) => !d.placeholder) ?? docs[0];
                 </span>
                 <span class="list__text">
                   <span class="list__name">{d.title}</span>
-                  <span class="list__meta">PDF · {d.updatedLabel}</span>
+                  <span class="list__meta">PDF{d.updatedLabel ? ` · ${d.updatedLabel}` : ""}</span>
                 </span>
               </span>
             ) : (
@@ -36,7 +36,7 @@ const first = docs.find((d) => !d.placeholder) ?? docs[0];
                 </span>
                 <span class="list__text">
                   <span class="list__name">{d.title}</span>
-                  <span class="list__meta">PDF · {d.updatedLabel}</span>
+                  <span class="list__meta">PDF{d.updatedLabel ? ` · ${d.updatedLabel}` : ""}</span>
                 </span>
               </a>
             )}
