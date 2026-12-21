@@ -2,49 +2,53 @@
   "zarzad": [
     {
       "role": "Prezes zarządu",
-      "name": "[Imię i nazwisko]"
+      "name": "Marzena Maria Śmiech"
     },
     {
       "role": "Wiceprezes zarządu",
-      "name": "[Imię i nazwisko]"
+      "name": "Arkadiusz Przybyszewski"
     },
     {
       "role": "Sekretarz",
-      "name": "[Imię i nazwisko]"
+      "name": "Katarzyna Sawicka"
     },
     {
       "role": "Skarbnik",
-      "name": "[Imię i nazwisko]"
+      "name": "Joanna Wajler"
     },
     {
       "role": "Członek zarządu",
-      "name": "[Imię i nazwisko]"
+      "name": "Sławomir Rybak"
     },
     {
       "role": "Członek zarządu",
-      "name": "[Imię i nazwisko]"
+      "name": "Radosław Gmurkowski"
     },
     {
       "role": "Członek zarządu",
-      "name": "[Imię i nazwisko]"
+      "name": "Gracjan Górski"
     },
     {
       "role": "Członek zarządu",
-      "name": "[Imię i nazwisko]"
+      "name": "Marek Polski"
+    },
+    {
+      "role": "Członek zarządu",
+      "name": "Krzysztof Ostrowski"
     }
   ],
   "komisjaRewizyjna": [
     {
-      "role": "Przewodniczący",
-      "name": "[Imię i nazwisko]"
+      "role": "Członek komisji",
+      "name": "Wojciech Kozłowski"
     },
     {
       "role": "Członek komisji",
-      "name": "[Imię i nazwisko]"
+      "name": "Krzysztof Wiktor Micek"
     },
     {
       "role": "Członek komisji",
-      "name": "[Imię i nazwisko]"
+      "name": "Zofia Zagożdżon Dąbrowska"
     }
   ]
 }
