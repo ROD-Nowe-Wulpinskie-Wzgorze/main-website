@@ -4,7 +4,6 @@ Ship with placeholders; fill these in after launch by editing `content/*.json`.
 
 ## Content
 - [ ] Board roles and names, term of office (`board.json`, `site.json.termOfOffice`). The role structure is a guess: confirm it.
-- [ ] Duty hours and place (`site.json.dutyHours`, `dutyPlace`)
 - [ ] Postcode and directions (`site.json.address.postcode`, `directions`)
 - [ ] ISAD panel: what members can do, sign-in steps, a screenshot (`site.json.panel`)
 - [ ] Drive links and "updated" dates for Regulamin and Statut (`documents.json`)

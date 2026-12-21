@@ -11,7 +11,7 @@ const directionsUrl =
     `${site.address.street}, ${site.address.postcode}`
   )}`;
 ---
-<Base title="Kontakt" description="Kontakt z biurem stowarzyszenia, adres ogrodu, dyżury zarządu i numer konta." active="kontakt">
+<Base title="Kontakt" description="Kontakt z biurem stowarzyszenia, adres ogrodu i numer konta." active="kontakt">
   <div class="page-header">
     <span class="eyebrow">Biuro stowarzyszenia</span>
     <h1>Kontakt</h1>
@@ -36,16 +36,6 @@ const directionsUrl =
           <span class="info__label">Adres ogrodu</span>
           <span class="info__strong">{site.address.street}</span>
           <span class="info__meta">{site.address.postcode} {site.address.place}, {site.address.note}</span>
-        </span>
-      </div>
-      <div class="info card card--pad">
-        <span class="icon-tile icon-tile--clay">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-        </span>
-        <span class="info__text">
-          <span class="info__label">Dyżury zarządu</span>
-          <span class="info__strong">{site.dutyHours}</span>
-          <span class="info__meta">{site.dutyPlace}</span>
         </span>
       </div>
       <div class="card bank">

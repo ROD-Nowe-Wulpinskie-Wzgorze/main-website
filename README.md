@@ -29,7 +29,7 @@ Everything the board changes lives in `content/*.json`. Commit a change to
 
 | File | What it holds |
 |---|---|
-| `content/site.json`      | Association details, address, duty hours, bank details, ISAD panel copy |
+| `content/site.json`      | Association details, address, bank details, ISAD panel copy |
 | `content/board.json`     | Zarząd and Komisja Rewizyjna rosters |
 | `content/documents.json` | Public documents — one `{ title, driveUrl, updated }` per file |
 | `content/posts.sample.json` | Dev-only fallback for Facebook posts |

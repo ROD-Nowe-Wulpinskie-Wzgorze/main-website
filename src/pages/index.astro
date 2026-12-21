@@ -39,7 +39,7 @@ const posts = (await loadPosts()).slice(0, 3);
     <a class="sc card card--hover" href="kontakt/">
       <span class="icon-tile icon-tile--clay"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
       <span class="sc__h">Kontakt z zarządem</span>
-      <span class="sc__p">E-mail, dyżury zarządu i dojazd do ogrodu.</span>
+      <span class="sc__p">E-mail i dojazd do ogrodu.</span>
     </a>
   </section>
 
@@ -67,11 +67,6 @@ const posts = (await loadPosts()).slice(0, 3);
           </div>
         </div>
         <div class="tr__foot">Pytania o rozliczenia: {site.email}</div>
-      </div>
-      <div class="card card--pad duty">
-        <h2>Dyżury zarządu</h2>
-        <span>{site.dutyHours}</span>
-        <span>Majdy 225 · {site.email}</span>
       </div>
     </aside>
   </section>
@@ -136,8 +131,4 @@ const posts = (await loadPosts()).slice(0, 3);
     padding: 12px 20px; border-top: 1px solid var(--border-subtle);
     background: var(--ink-100); font-size: var(--size-sm); color: var(--ink-500);
   }
-
-  .duty { display: flex; flex-direction: column; gap: 10px; }
-  .duty h2 { margin: 0; font-size: var(--size-lg); font-weight: 700; color: var(--navy-900); }
-  .duty span { font-size: 15px; color: var(--ink-600); }
 </style>

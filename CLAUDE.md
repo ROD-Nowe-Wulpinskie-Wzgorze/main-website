@@ -33,7 +33,7 @@ faithfully, but use design-system tokens (CSS custom properties), not hard-coded
 
 | Route | Source | Notes |
 |---|---|---|
-| `/` | `Main.dc.html` | Badge (`rod-nww-odznaka.svg`), eyebrow, h1, description, 2 CTAs, photo slot, 3 shortcut cards, 3 latest posts, bank-transfer card, duty-hours card |
+| `/` | `Main.dc.html` | Badge (`rod-nww-odznaka.svg`), eyebrow, h1, description, 2 CTAs, photo slot, 3 shortcut cards, 3 latest posts, bank-transfer card |
 | `/ogloszenia/` | `Ogloszenia.dc.html` | All fetched posts (paginate at 10: "Starsze ogłoszenia"), sidebar: follow-on-Facebook + archive link |
 | `/dokumenty/` | `Dokumenty.dc.html` | List + preview pane (see Documents) |
 | `/zarzad/` | `Zarzad.dc.html` | From `content/board.json` |
